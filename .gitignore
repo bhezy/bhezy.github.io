@@ -1,0 +1,24 @@
+# Keep source scenes and previous site exports out of a new publication.
+.DS_Store
+/portfolio-public-preview.html
+/*.zip
+/assets/flow/*
+!/assets/flow/t[0-9].webp
+!/assets/flow/t[0-9][0-9].webp
+!/assets/flow/p[0-9].webp
+!/assets/flow/p[0-9][0-9].webp
+!/assets/flow/target.webp
+!/assets/flow/prediction.webp
+/private/
+*.k3d
+*.vtk
+*.vtp
+*.vtu
+*.stl
+*.ply
+*.obj
+*.glb
+*.gltf
+*.npy
+*.npz
+*.h5

@@ -1,0 +1,1473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Benjamin Hezrony, Ph.D. | Computational Engineering &amp; Scientific AI</title>
+<meta name="description" content="Benjamin Hezrony, Ph.D. — computational engineer and researcher advancing scientific AI, high-performance computing, structural optimization and human digital twins.">
+<meta name="theme-color" content="#101e2c">
+<link rel="canonical" href="https://bhezy.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Benjamin Hezrony, Ph.D. | Computational Engineering">
+<meta property="og:description" content="From microstructures to supercomputers: engineering with physics, computation and AI.">
+<meta property="og:url" content="https://bhezy.github.io/">
+<meta property="og:image" content="https://bhezy.github.io/assets/figures/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#142635;--muted:#536574;--paper:#f6f5f0;--white:#fff;--navy:#10202e;--deep:#0c1924;--teal:#007a79;--mint:#75e3cf;--line:#d9dedb;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 var(--sans)}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{color:#005b5b}
+button,input{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d97831;outline-offset:4px}
+img{max-width:100%;height:auto;display:block}
+figure{margin:0}
+h1,h2,h3,h4,p{margin:0}
+h2,h3{line-height:1.17;letter-spacing:-.035em}
+h2{font-size:clamp(2rem,4vw,3.15rem);font-weight:700}
+h3{font-size:1.45rem}
+p{color:var(--muted)}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(22px,5vw,56px)}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;top:10px;left:10px;background:#fff;padding:12px;z-index:100}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(246,245,240,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.nav-shell{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:650;letter-spacing:-.02em}
+.mark{font-weight:800;letter-spacing:-.10em;background:var(--navy);color:#fff;display:grid;place-items:center;width:43px;height:43px;border-radius:8px;font-size:20px;position:relative;padding-right:4px}
+.mark span{color:var(--mint);position:absolute;right:4px;bottom:5px}
+.brand-name small{font-size:.77rem;color:var(--muted)}
+nav{display:flex;align-items:center;gap:clamp(15px,2.2vw,32px)}
+nav a{color:var(--ink);text-decoration:none;font-size:.87rem;font-weight:600}
+nav a:hover{color:var(--teal)}
+.nav-contact{border:1px solid #9aada9;padding:9px 13px;border-radius:4px}
+.menu-toggle{display:none;background:transparent;border:1px solid var(--line);padding:7px 12px}
+.hero{padding:clamp(44px,6.5vw,95px) 0 60px}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(32px,5vw,80px);align-items:center}
+.eyebrow{font:600 11.5px/1.5 var(--mono);letter-spacing:.105em;text-transform:uppercase;color:var(--teal)}
+.signal{display:inline-block;background:var(--teal);width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.hero h1{font-size:clamp(3.9rem,7.9vw,7.3rem);line-height:.93;letter-spacing:-.085em;font-weight:750;margin:19px 0 13px}
+.accent{color:var(--teal)}
+.degree{font:italic 1.05rem/1.5 var(--serif);color:var(--muted);margin-bottom:25px}
+.hero h2{font-size:clamp(1.45rem,2.5vw,2.2rem);line-height:1.2;letter-spacing:-.045em;margin-bottom:15px}
+.hero h2 span{color:var(--teal)}
+.lede{font-size:1.06rem;max-width:550px}
+.affiliation{margin-top:23px;font-size:.85rem;font-weight:650;color:var(--ink)}
+.affiliation span{display:block;font-size:.83rem;color:var(--muted);font-weight:400}
+.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:12px 17px;border-radius:4px;border:1px solid transparent;font-weight:650;font-size:.88rem;text-decoration:none;line-height:1.35}
+.button.primary{background:var(--teal);color:#fff}
+.button.primary:hover{background:#005b5b}
+.button.secondary{color:var(--ink);border-color:#a4b2b0;background:transparent}
+.button.secondary:hover{background:#e5eae6}
+.text-link{font-weight:650;font-size:.88rem;text-decoration:none}
+.hero-visual{height:clamp(420px,44vw,560px);background:radial-gradient(ellipse at 53% 45%,#2c4558 0%,#142738 49%,#0c1924 100%);position:relative;overflow:hidden;border:1px solid #31485b;border-radius:8px;isolation:isolate;display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px #122c3a18}
+.visual-grid{position:absolute;inset:0;background-image:linear-gradient(#b5cadd0c 1px,transparent 1px),linear-gradient(90deg,#b5cadd0c 1px,transparent 1px);background-size:32px 32px;z-index:-2;mask-image:linear-gradient(transparent,#000 30%,#000 80%,transparent)}
+.orbit{position:absolute;width:78%;aspect-ratio:1;border:1px solid #a0c5d425;border-radius:50%;z-index:-1}
+.orbit-two{width:92%;border-style:dashed;transform:rotate(-23deg) scaleY(.8)}
+.hero-visual>img{width:89%;max-height:75%;object-fit:contain;filter:drop-shadow(0 14px 22px #0005);margin-top:-10px}
+.visual-top,.visual-bottom{position:absolute;left:0;right:0;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#c7d8df;font:10px/1.4 var(--mono);letter-spacing:.055em}
+.visual-top{top:0}
+.visual-top i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--mint);margin-right:5px}
+.visual-bottom{bottom:0;background:linear-gradient(transparent,#0b1925e8);padding-top:32px}
+.visual-bottom b{font:600 15px/1.4 var(--sans);color:#fff;display:block;letter-spacing:0}
+.visual-bottom small{display:block;margin-top:4px;color:#b9ced7;font-size:10px}
+.axis-label{position:absolute;bottom:87px;left:23px;font:11px/1.1 var(--mono);color:#b7cbd8}
+.image-open{border:1px solid #a0c0ca66;color:#fff;background:#122638db;border-radius:4px;width:36px;height:36px;display:grid;place-items:center;font-size:22px;line-height:1;flex-shrink:0}
+.image-open:hover{background:#007a79}
+.image-open[hidden],html:not(.js) .image-open{display:none}
+.metrics{border-block:1px solid var(--line);background:#eeeee8}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.metrics-grid>div{padding:25px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.metrics-grid>div:first-child{border-left:0;padding-left:0}
+.metrics-grid strong{font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:750;letter-spacing:-.06em;line-height:1.1;color:var(--teal)}
+.metrics-grid span{font-size:.81rem;line-height:1.4;color:var(--muted);max-width:200px}
+.section{padding-block:clamp(65px,7.5vw,106px)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:30px}
+.section-head h2{margin-top:11px}
+.section-head>p{max-width:330px;font-size:.95rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters[hidden],.pub-search[hidden]{display:none}
+.filters button{border:1px solid #bbc8c5;border-radius:4px;color:var(--muted);background:transparent;font-weight:600;font-size:.82rem;padding:8px 13px}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filters button:hover{border-color:var(--teal)}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.project{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.project[hidden],.pub[hidden]{display:none}
+.project-media{height:238px;position:relative;display:flex;align-items:center;justify-content:center;padding:30px 20px 14px;overflow:hidden}
+.project-media img{width:100%;height:100%;object-fit:contain}
+.dark-media{background:radial-gradient(ellipse,#294050,#122334 75%)}
+.paper-media{background:#e9eeea}
+.bone-media{background:#e7eae3}
+.image-index{position:absolute;top:12px;left:14px;color:#35535b;font:10px/1.4 var(--mono);letter-spacing:.08em}
+.dark-media .image-index{color:#b8d0d6}
+.project-media .image-open{position:absolute;right:10px;bottom:10px}
+.project-body{padding:21px;display:flex;flex-direction:column;gap:12px}
+.project-meta{display:flex;justify-content:space-between;gap:8px;color:var(--teal);font:600 9px/1.5 var(--mono);letter-spacing:.02em}
+.project-meta span:last-child{text-align:right;color:var(--muted)}
+.project-body h3{min-height:2.35em}
+.project-body>p{font-size:.91rem;min-height:5.2em}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tags span{font-size:10.5px;background:#eef3ef;padding:4px 7px;color:#41645c;border-radius:3px}
+details{border-top:1px solid var(--line);margin-top:4px;padding-top:10px}
+summary{cursor:pointer;font-size:.88rem;font-weight:700;color:var(--teal);list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.2rem;line-height:1}
+details[open] summary:after{content:'−'}
+.detail{font-size:.86rem;padding-top:10px}
+.detail h4{font-size:.86rem;margin-top:13px}
+.detail p{margin:5px 0 10px}
+.detail .note{font-size:.8rem;font-style:italic}
+.detail-figure{margin:12px 0}
+.detail-figure img{background:#eef1ed;border-radius:4px}
+.detail-figure figcaption{font-size:.75rem;color:var(--muted);margin-top:5px}
+.band{background:#e9eeeb;border-block:1px solid #d1dcd5}
+.patent{display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;background:var(--navy);color:white;padding:30px;border-radius:7px;margin:0 0 32px}
+.patent .eyebrow{color:var(--mint)}
+.patent h3{font-size:clamp(1.4rem,2.4vw,2rem);margin:10px 0 12px}
+.patent p:not(.eyebrow){color:#c7d5df;font-size:.89rem;margin:8px 0}
+.patent .button{margin-top:12px;color:#fff;border-color:#77929c}
+.patent .button:hover{background:#263d4d}
+.patent figure{background:#f4f5ef;padding:12px;border-radius:4px}
+.pub-tools{display:flex;justify-content:space-between;align-items:start;gap:15px;flex-wrap:wrap}
+.pub-search input{border:1px solid #aebdb6;border-radius:4px;background:white;padding:8px 11px;min-width:230px;font-size:.85rem}
+.pub-list{border-top:1px solid #b8c9c1}
+.pub{display:grid;grid-template-columns:70px 1fr 70px;gap:18px;border-bottom:1px solid #c2d0c8;padding:21px 0;align-items:start}
+.year{color:var(--teal);font:600 1.1rem/1.5 var(--mono)}
+.pub-type{color:var(--teal);font:600 10px/1.4 var(--mono);letter-spacing:.06em;margin-bottom:6px}
+.pub h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.015em}
+.pub p:last-child{font-size:.85rem;margin-top:7px}
+.pub>a{font-size:.82rem;font-weight:700;justify-self:end;white-space:nowrap}
+.pub-more{font-size:.9rem;margin-top:20px}
+.experience-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:45px}
+.timeline{border-left:1px solid #9fb5ac;padding-left:25px}
+.timeline article{position:relative;padding:0 0 28px}
+.timeline article:last-child{padding-bottom:0}
+.timeline article:before{content:'';width:9px;height:9px;background:var(--teal);border:3px solid var(--paper);border-radius:50%;position:absolute;left:-33px;top:3px;box-sizing:content-box}
+.time{font:600 11px/1.4 var(--mono);color:var(--teal);margin-bottom:7px}
+.timeline h3{font-size:1.3rem}
+.role{color:var(--ink);font-weight:600;font-size:.92rem;margin:5px 0}
+.timeline p:not(.role){font-size:.9rem}
+.skills-panel{background:#fff;border:1px solid var(--line);padding:25px;border-radius:6px}
+.skills-panel>div{padding:16px 0;border-bottom:1px solid var(--line)}
+.skills-panel>div:last-child{border:0;padding-bottom:0}
+.skills-panel h3{font-size:1rem;letter-spacing:-.015em;margin-bottom:5px}
+.skills-panel p:not(.eyebrow){font-size:.86rem}
+.recognition{margin-top:36px;display:grid;grid-template-columns:.8fr 1fr 1fr 1.2fr;gap:15px;align-items:start;border-top:1px solid var(--line);padding-top:23px}
+.recognition h3{font-size:1.18rem}
+.recognition div{display:flex;flex-direction:column;gap:3px;font-size:.88rem}
+.recognition div span{color:var(--muted);font-size:.8rem}
+.recognition a{font-size:.78rem}
+.mentorship{background:#fff;border-block:1px solid var(--line)}
+.mentor-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.team-figure{background:#e5ebe8;border:1px solid var(--line);border-radius:7px;overflow:hidden;padding:14px 14px 0}
+.team-figure img{width:100%;aspect-ratio:1.65;object-fit:contain}
+.team-figure figcaption{font:11px/1.5 var(--mono);color:var(--muted);padding:12px 0;border-top:1px solid #cbd8d1}
+.mentor-copy h3{font-size:clamp(1.5rem,2.5vw,2rem);margin:10px 0 15px}
+.mentor-copy>p:not(.eyebrow){margin:10px 0;font-size:.95rem}
+.mentor-stat{display:flex;align-items:center;gap:14px;padding-block:13px;margin-bottom:5px}
+.mentor-stat strong{font-size:1.9rem;color:var(--teal);letter-spacing:-.05em;white-space:nowrap}
+.mentor-stat span{font-size:.8rem;color:var(--muted)}
+.teaching{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid var(--line);margin-top:34px;padding-top:26px}
+.teaching h3{font-size:1.15rem;margin-bottom:8px}
+.teaching p{font-size:.9rem}
+.contact{background:var(--navy);color:white}
+.contact-grid{display:grid;grid-template-columns:1fr .8fr;gap:60px;align-items:center}
+.contact .eyebrow{color:var(--mint)}
+.contact h2{margin:12px 0 18px}
+.contact p:not(.eyebrow){color:#c8d6dc;max-width:500px;margin-bottom:24px}
+.contact .button.primary{background:var(--mint);color:#102a32}
+.contact .button.primary:hover{background:#b7f3e6}
+.contact-links{display:grid;gap:0}
+.contact-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #435665;color:#fff;text-decoration:none;font-size:.88rem;overflow-wrap:anywhere}
+.contact-links a span{color:#b9cdd3;flex-shrink:0}
+.contact-links a:hover strong{color:var(--mint)}
+footer{background:var(--deep);color:#c7d1d7;font-size:.76rem;padding:22px 0}
+.footer-grid{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#b5e1d7}
+dialog{border:1px solid #677d85;border-radius:8px;background:#142635;color:white;padding:15px;max-width:min(94vw,1000px);max-height:92vh}
+dialog::backdrop{background:#09121de8}
+.dialog-top{display:flex;justify-content:end;margin-bottom:8px}
+.dialog-top button{background:#fff;color:var(--ink);border:0;border-radius:4px;padding:6px 12px}
+#dialog-img{max-height:72vh;max-width:100%;object-fit:contain;margin:auto}
+#image-caption{color:#d7e4e8;padding-top:10px;font-size:.9rem}
+ @media(max-width:960px){.brand-name{display:none}
+.hero-grid{gap:27px}
+.hero-visual{height:440px}
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.section-head{align-items:start}
+.experience-grid{gap:25px}
+.recognition{grid-template-columns:1fr 1fr}
+.contact-grid{gap:32px}
+}
+@media(max-width:690px){html{scroll-padding-top:80px}
+.nav-shell{min-height:66px;flex-wrap:wrap;gap:0;padding-block:10px}
+.brand-name{display:inline}
+.menu-toggle{display:none}
+.js .menu-toggle{display:block}
+nav{width:100%;flex-wrap:wrap;gap:13px;padding-block:12px 4px}
+ .js nav{display:none}
+.js nav.open{display:flex}
+nav a{font-size:.82rem}
+.nav-contact{padding:5px 8px}
+.hero{padding:35px 0 35px}
+.hero-grid{grid-template-columns:1fr}
+.hero h1{font-size:clamp(4rem,14vw,5.7rem)}
+.hero-visual{height:390px}
+.metrics-grid{grid-template-columns:1fr 1fr}
+.metrics-grid>div{padding:20px 16px}
+.metrics-grid>div:nth-child(3){border-left:0;padding-left:0}
+.metrics-grid>div:nth-child(n+3){border-top:1px solid var(--line)}
+.metrics-grid>div:nth-child(2n){padding-right:0}
+.section-head{display:block}
+.section-head>p{margin-top:12px}
+.project-grid{grid-template-columns:1fr}
+.project-media{height:240px}
+.project-body h3,.project-body>p{min-height:0}
+.patent{grid-template-columns:1fr;padding:22px;gap:20px}
+.pub{grid-template-columns:49px 1fr;gap:9px}
+.pub>a{grid-column:2;justify-self:start}
+.pub-search{width:100%}
+.pub-search input{width:100%;min-width:0}
+.experience-grid,.mentor-grid,.teaching,.contact-grid{grid-template-columns:1fr;gap:24px}
+.recognition{grid-template-columns:1fr 1fr}
+.recognition>h3{grid-column:1/-1}
+.contact-links a{font-size:.8rem}
+.hero-visual>img{max-height:72%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+@media print{.site-header,.image-open,.filters,.pub-search,.actions,footer{display:none!important}
+.hero,.section{padding:20px 0}
+.project-grid{grid-template-columns:1fr 1fr}
+.project{break-inside:avoid}
+.hero-visual{height:300px}
+.contact,.patent{background:white;color:var(--ink)}
+.contact p,.patent p:not(.eyebrow),.contact-links a,.contact-links a span{color:var(--ink)}
+}
+
+
+/* Defense research showcase: precise labels, research figures and native media. */
+.nav-shell nav{gap:clamp(13px,1.65vw,24px)}
+.hero-defense{background:#fff;border:1px solid #d4dcd5;box-shadow:0 18px 40px #122c3a12;flex-direction:column;justify-content:space-between;padding:17px 20px 0;min-height:460px;height:clamp(460px,43vw,590px)}
+.hero-defense .visual-top{position:static;padding:0;color:#45645f;width:100%;font-weight:600}
+.hero-defense>img{width:100%;max-height:75%;min-height:0;flex:1;object-fit:contain;filter:none;margin:10px 0}
+.hero-defense .visual-bottom{position:static;background:#fff;border-top:1px solid var(--line);padding:15px 0;width:100%;color:var(--muted)}
+.hero-defense .visual-bottom b{color:var(--ink);font-weight:700}
+.hero-defense .visual-bottom small{color:var(--muted);font:11px/1.5 var(--sans);letter-spacing:0;max-width:370px}
+.micro-cta{display:block;flex-basis:100%;text-decoration:none;font-size:.86rem;font-weight:700;padding-top:3px}
+.micro-showcase{background:#eef2ee;border-bottom:1px solid var(--line)}
+.micro-heading h2{max-width:690px}
+.research-overview{display:grid;grid-template-columns:minmax(0,.66fr) minmax(0,1.34fr);border:1px solid #c9d6ce;border-radius:8px;background:#fff;overflow:hidden;margin-bottom:20px;align-items:stretch}
+.overview-intro{display:flex;flex-direction:column;justify-content:center;background:var(--navy);color:#fff;padding:30px;gap:15px}
+.overview-intro .eyebrow{color:var(--mint)}
+.overview-intro h3{font-size:clamp(1.65rem,2.7vw,2.3rem)}
+.overview-intro p:not(.eyebrow){color:#c9d7de;font-size:.94rem}
+.overview-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.overview-links a{color:#a5ebdb;font-weight:650;font-size:.84rem}
+.research-figure{margin:0;background:#fff;border:1px solid #d3ddd7;border-radius:6px;min-width:0;overflow:hidden}
+.research-img{position:relative;display:flex;justify-content:center;align-items:center;background:#fff;padding:18px;height:clamp(145px,17vw,210px)}
+.research-img img{width:100%;height:100%;object-fit:contain}
+.research-img .image-open{position:absolute;right:9px;bottom:9px;width:32px;height:32px;font-size:20px}
+.research-figure figcaption{padding:15px 17px 17px;border-top:1px solid #e2e9e3}
+.research-figure h4,.video-card h4{font-size:1.05rem;line-height:1.25;letter-spacing:-.02em;margin-bottom:7px}
+.research-figure p,.video-card p{font-size:.86rem;line-height:1.55}
+.overview-figure{border:0;border-radius:0;display:flex;flex-direction:column}
+.overview-figure .research-img{min-height:200px;height:auto;flex:1;padding:20px}
+.overview-figure .research-img img{height:auto;max-height:255px}
+.method-grid,.fabrication-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.fabrication-grid .research-img{height:245px}
+.research-subhead{display:flex;justify-content:space-between;align-items:end;gap:30px;margin:44px 0 21px}
+.research-subhead h3{font-size:clamp(1.55rem,2.8vw,2.3rem);margin-top:8px}
+.research-subhead>p{max-width:355px;font-size:.87rem}
+.motion-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:stretch;gap:16px}
+.video-card{display:flex;flex-direction:column;background:#fff;border:1px solid #cbd8d0;border-radius:7px;overflow:hidden;min-width:0}
+.video-card video{width:100%;height:clamp(190px,23vw,265px);display:block;object-fit:contain;background:#f8faf7}
+.video-copy{padding:17px;display:flex;flex-direction:column;align-items:start;flex:1}
+.video-copy>a{margin-top:auto}
+.duration{font:600 10px/1.3 var(--mono);color:var(--teal);border:1px solid #c6d7cd;border-radius:3px;padding:4px 7px;margin-bottom:10px}
+.research-references{border-top:1px solid #bdcdc2;border-bottom:1px solid #bdcdc2;margin-top:34px;padding:20px 0;display:grid;grid-template-columns:1.15fr repeat(3,1fr);gap:20px;align-items:start}
+.research-references h3{font-size:1.2rem;margin-bottom:5px}
+.research-references p{font-size:.82rem}
+.research-references>a{text-decoration:none;line-height:1.35;font-size:.88rem}
+.research-references>a span{display:block;font-size:.75rem;margin-top:5px;color:var(--muted)}
+.project-credit{padding:8px 15px;border-bottom:1px solid #e4eae6;color:#576d63;font-size:.72rem;line-height:1.4;background:#f6f8f5;min-height:0}
+.project .inline-research{margin:12px 0}
+.inline-research .research-img{height:165px}
+.inline-research figcaption{padding:10px}
+.inline-research h4{margin:0 0 6px}
+.inline-research p{margin:0}
+.patent .patent-credit{color:#50655c;font-size:.74rem;margin:8px 0 0;line-height:1.45}
+@media(max-width:1050px){.nav-shell nav{gap:12px}.nav-shell nav a{font-size:.79rem}.brand-name{display:none}.research-overview{grid-template-columns:1fr}.overview-intro{padding:24px}.overview-figure .research-img{min-height:150px}.motion-grid{grid-template-columns:1fr 1fr}.motion-grid .video-card:first-child{grid-column:1/-1}.motion-grid .video-card:first-child video{height:clamp(300px,55vw,490px)}.research-references{grid-template-columns:1fr 1fr}.hero-defense{min-height:420px}}
+@media(max-width:690px){.brand-name{display:inline}.nav-shell nav{gap:13px}.hero-defense{min-height:390px;height:420px;padding:13px 14px 0}.hero-defense>img{max-height:72%;margin:8px 0}.hero-defense .visual-bottom{padding:10px 0}.hero-defense .visual-bottom small{font-size:10px}.hero-defense .visual-top{font-size:9px}.method-grid,.fabrication-grid,.motion-grid{grid-template-columns:1fr}.motion-grid .video-card:first-child{grid-column:auto}.motion-grid .video-card:first-child video{height:245px}.video-card video{height:235px}.research-img{height:170px}.fabrication-grid .research-img{height:245px}.research-subhead{display:block;margin-top:35px}.research-subhead>p{margin-top:10px}.research-references{grid-template-columns:1fr;gap:15px}.research-overview .research-img{padding:12px}.overview-intro{padding:21px}.project-credit{min-height:0}.micro-heading br{display:none}}
+@media print{.video-card video{display:none}.research-figure,.video-card{break-inside:avoid}.overview-intro{background:#fff;color:#142635}.overview-intro p:not(.eyebrow){color:#536574}.overview-intro a{color:#007a79}}
+
+/* Readable figures and context for each project */
+img{height:auto}
+[hidden]{display:none!important}
+.zoomable{cursor:zoom-in}
+#optimization .project-media,#super-resolution .project-media,.detail-figure img,.patent figure,.team-figure{background:white}
+#optimization .image-index{color:#35535b}
+#optimization .project-media,#super-resolution .project-media{border-bottom:1px solid var(--line)}
+.team-figure img{aspect-ratio:auto}
+.team-figure figcaption,.patent .patent-credit,.detail-figure figcaption,.testing figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.patent .patent-credit,.team-figure figcaption,.detail-figure figcaption{color:#394f59;font:500 .81rem/1.45 var(--sans)}
+.patent .patent-authors{padding-block:6px;line-height:1.9}
+.patent .patent-authors strong{color:white;font-size:1rem}
+.hero-defense .visual-bottom small{font-size:.78rem;line-height:1.45}
+.method-grid,.fabrication-grid{grid-template-columns:1fr 1fr;gap:20px}
+.method-grid .research-img{height:clamp(220px,25vw,305px)}
+.method-grid figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.25fr) minmax(250px,1fr);align-items:center}
+.method-grid figure:last-child .research-img{height:auto;padding:26px 20px}
+.method-grid figure:last-child .research-img img{height:auto}
+.method-grid figure:last-child figcaption{border-top:0;border-left:1px solid var(--line);padding:23px}
+.method-tag{display:block;color:#00645d;text-transform:uppercase;font:650 .69rem/1.5 var(--mono);letter-spacing:.08em;margin-bottom:8px}
+.method-grid figcaption,.fabrication-grid figcaption,.overview-figure figcaption{padding:20px 22px}
+.research-figure p,.video-card p{font-size:.92rem}
+.research-figure h4,.video-card h4{font-size:1.14rem}
+.video-copy p{margin-bottom:18px}
+.video-copy a{padding-top:8px}
+.fabrication-grid>.research-figure{display:flex;flex-direction:column}
+.fabrication-grid .research-img{height:clamp(290px,31vw,385px);padding:14px}
+.fabrication-grid figcaption{flex:1}
+.specimen-frame{position:relative;aspect-ratio:1727/1400;max-width:100%;max-height:100%;height:auto;width:auto}
+.specimen-frame img{display:block;width:auto;height:auto;max-width:100%;max-height:calc(clamp(290px,31vw,385px) - 28px)}
+#specimen-toggle{position:absolute;inset:46.6% 0 0 50.5%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:6px;background:#eaf2ef;border-radius:9px;border:1px solid #c3d6d1;color:#10353a;line-height:1.25}
+#specimen-toggle span{font-size:clamp(.78rem,1.25vw,.98rem);font-weight:650}
+#specimen-toggle b{font-size:.81rem;background:#006960;color:white;border-radius:5px;padding:9px 13px}
+#specimen-toggle:hover b{background:#0b3541}
+#specimen-toggle[aria-expanded=true]{inset:auto 2% 2% auto;background:transparent;border:0;padding:0}
+#specimen-toggle[aria-expanded=true] span{display:none}
+#specimen-toggle[aria-expanded=true] b{background:#0c1924dc;box-shadow:0 0 0 1px #ffffffa3}
+.testing figcaption{display:grid;grid-template-columns:1fr auto;row-gap:6px}
+.testing figcaption h4{margin:0}
+.testing figcaption p{grid-column:1/-1}
+.testing figcaption button{grid-row:1;grid-column:2}
+.tibia{display:grid;grid-template-columns:1fr;align-items:center}
+.tibia .research-img{height:200px;padding:8px}
+.tibia figcaption{padding:14px;background:#f2f6f4}
+.tibia h4{font-size:1rem}
+.tibia p{font-size:.85rem}
+.flow-link{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none;padding-block:4px;font-size:.91rem}
+.flow-link span{font-size:1.1rem}
+.project-credit{color:#405b58;font-size:.79rem}
+.research-img .image-open,.image-open{min-width:36px;min-height:36px}
+.image-open{padding:0}
+@media(max-width:900px){
+ .method-grid figure:last-child{display:block}
+ .method-grid figure:last-child figcaption{border-top:1px solid var(--line);border-left:0}
+ .method-grid figure:last-child .research-img{padding:18px}
+ .method-grid .research-img{height:200px}
+ .hero-defense .visual-bottom small{font-size:.72rem}
+}
+@media(max-width:690px){
+ .method-grid,.fabrication-grid{grid-template-columns:1fr}
+ .method-grid .research-img,.fabrication-grid .research-img{height:auto;padding:13px}
+ .method-grid .research-img img,.fabrication-grid .research-img img{height:auto}
+ .method-grid .research-img,.overview-figure .research-img,.method-grid figure:last-child .research-img,.fabrication-grid .research-img:not(.specimen-holder){padding:14px 10px 38px}
+ .overview-figure .research-img{padding-bottom:38px}
+ .method-grid figcaption,.method-grid figure:last-child figcaption,.fabrication-grid figcaption,.overview-figure figcaption{padding:17px}
+ .specimen-frame img{max-height:315px}
+ .method-grid,.fabrication-grid{gap:15px}
+ .patent .patent-authors{line-height:1.6}
+ .hero-defense .visual-bottom small{font-size:.71rem}
+ .research-figure p,.video-card p{font-size:.9rem}
+ #specimen-toggle b{padding:7px 9px}
+}
+@media(max-width:365px){.hero h1{font-size:16.5vw}.hero-defense .visual-top{font-size:8px}}
+/* On-page streamline comparison */
+.flow-section{background:var(--navy);color:white}
+.flow-section .eyebrow{color:var(--mint)}
+.flow-section .section-head>p{color:#d5e1e8;max-width:410px}
+.flow-panel{background:#fff;border-radius:9px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.flow-toolbar,.flow-foot,.view-choice,.viewer-buttons{display:flex;align-items:center;gap:10px}
+.flow-toolbar,.flow-foot{justify-content:space-between;padding:17px 22px;background:#f6f8f7;flex-wrap:wrap}
+.flow-toolbar{border-bottom:1px solid #dbe5e2}
+.flow-foot{border-top:1px solid #dbe5e2}
+.view-choice{padding:4px;gap:4px;border-radius:7px;background:#e5eeeb}
+.flow-toolbar button{font-weight:650;font-size:.87rem;border:0;border-radius:4px;color:var(--ink);background:none;padding:8px 16px}
+.flow-toolbar button:hover:not(:disabled){background:#d7e8e3}
+.flow-toolbar .view-option[aria-pressed=true],.flow-toolbar .view-option[aria-pressed=true]:hover{background:#103c42;color:white}
+.viewer-buttons button{border:1px solid #9fb9b1}
+.viewer-buttons button:disabled{color:#6c7d7d;border-color:#d0dcd8;cursor:default}
+.flow-stage{position:relative;background:white;height:clamp(385px,43vw,570px);min-height:0}
+.flow-alert{position:absolute;inset:auto 50% 5% auto;transform:translateX(50%);width:max-content;max-width:90%;background:var(--navy);color:white;font-size:.85rem;z-index:2;border-radius:4px;padding:10px 16px}
+.flow-foot strong{font-size:.92rem}
+.flow-foot p{font-size:.83rem}
+.flow-notes{color:#c4d6df;font-size:.8rem;margin-top:14px}
+.flow-panel.expanded{position:fixed;inset:0;z-index:30;border-radius:0}
+.flow-panel.expanded .flow-stage{flex:1;height:auto}
+body.viewing-flow,body:has(dialog[open]){overflow:hidden}
+html:not(.js) .flow-toolbar,html:not(.js) .flow-foot{display:none}
+@media(max-width:690px){
+ .flow-toolbar,.flow-foot{padding:12px;gap:10px}
+ .view-choice,.viewer-buttons{flex:1 0 100%;gap:6px}
+ .flow-toolbar button{flex:1;font-size:.81rem;padding:7px 9px}
+ .flow-stage{height:clamp(240px,75vw,395px)}
+ .flow-foot>div{flex:1 1 100%}
+ .flow-foot p{line-height:1.4}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .flow-panel.expanded .flow-toolbar,.flow-panel.expanded .flow-foot{padding:4px 10px;flex-wrap:nowrap}
+ .flow-panel.expanded .view-choice,.flow-panel.expanded .viewer-buttons,.flow-panel.expanded .flow-foot>div{flex:initial}
+ .flow-panel.expanded #flow-hint{display:none}
+}
+/* Lightbox with zoom, mouse dragging, keyboard controls and touch scrolling */
+#image-dialog{width:min(96vw,1480px);max-width:none;max-height:96dvh;padding:14px;border-radius:10px}
+#image-dialog[open]{display:flex;flex-direction:column}
+.dialog-top{gap:7px;align-items:center;justify-content:start;margin-bottom:12px}
+.dialog-top button{font-weight:600;min-width:40px;min-height:40px;padding:5px 10px;font-size:.9rem}
+.dialog-top button:disabled{opacity:.55;cursor:default}
+#zoom-level{font:600 .87rem var(--mono);width:4em;text-align:center}
+#close-image{margin-left:auto}
+.image-scroll{background:white;height:72vh;height:72dvh;border-radius:5px;overflow:auto;position:relative;display:flex;overscroll-behavior:contain;min-height:100px}
+.image-scroll.dark-backdrop{background:#1c3242}
+.image-scroll.magnified{cursor:grab}
+.image-scroll.magnified:active{cursor:grabbing}
+#dialog-img{margin:auto;max-height:none;max-width:none;flex-shrink:0;display:block;user-select:none}
+#image-caption{line-height:1.4;padding:12px 4px 0}
+@media(max-width:690px){
+ #image-dialog{padding:8px}
+ #image-caption{font-size:.83rem;padding:9px 5px 3px}
+ .dialog-top{gap:5px;margin-bottom:8px}
+ .dialog-top button{padding:5px 8px}
+ #zoom-level{width:3.2em}
+ .image-scroll{height:63dvh}
+}
+@media print{
+ .flow-stage canvas,.flow-toolbar,.flow-foot,#specimen-toggle{display:none!important}
+ #flow-poster[hidden]{display:block!important}
+ .flow-section,.flow-section .section-head>p,.flow-notes{background:white;color:var(--ink)}
+ .flow-stage{height:300px}
+}
+.tibia .tibia-media{padding:28px 18px 6px}
+.tibia figcaption{border-block:1px solid #dee9e5;padding:12px 19px}
+.tibia figcaption h4{margin-bottom:4px}
+.tibia figcaption p{line-height:1.45;font-size:.83rem}
+#super-resolution .project-media img,.image-scroll.network img{filter:brightness(.8) contrast(1.19)}
+@media(max-width:370px){.brand-name small{display:none}.brand-name{font-size:.88rem}.brand{gap:7px}}
+img,canvas,video{-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.flow-stage{overflow:hidden;touch-action:none;cursor:grab;user-select:none;outline:none;isolation:isolate}
+.flow-stage:focus-visible{outline:3px solid #d97831;outline-offset:-4px}
+.flow-stage.moving{cursor:grabbing}
+#flow-poster,#flow-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.flow-panel{border:1px solid #b5cfc7}
+.flow-info{flex:1 1 320px;min-width:0}
+#flow-mode{font-variant-numeric:tabular-nums}
+#flow-hint{line-height:1.5;margin-top:3px;max-width:66ch}
+.angle-tools,.angle-tools>div{display:flex;align-items:center;gap:4px}
+.angle-tools{gap:18px;flex-wrap:wrap;justify-content:space-between}
+.angle-tools button{font:500 1.15rem/1 var(--sans);width:40px;height:40px;background:#fff;color:#103c42;border:1px solid #b1c9c3;border-radius:5px;touch-action:manipulation}
+.angle-tools button:disabled{opacity:.44;cursor:default}
+.angle-tools button:hover:enabled{background:#dcefe9;border-color:var(--teal)}
+.angle-tools button:active:enabled{background:#103c42;color:#fff}
+#flow-level{font:600 .82rem var(--mono);min-width:48px;text-align:center}
+.flow-notes{line-height:1.6}
+.footer-media{margin:12px auto 0;color:inherit}
+.footer-media a:hover,footer a:hover{color:white}
+.video-copy p{margin-bottom:2px}
+html:not(.js) .flow-stage{cursor:default;touch-action:auto}
+@media(max-width:800px){
+  .angle-tools{justify-content:center;gap:10px}
+  .flow-panel .flow-foot{justify-content:center}
+  .flow-info{text-align:center}
+  #flow-hint{margin:4px auto 0}
+}
+@media(max-width:690px){
+  .flow-panel .flow-stage{height:min(88vw,440px)}
+  .flow-panel.expanded .flow-stage{height:auto}
+  .angle-tools{gap:8px;justify-content:space-evenly}
+  .angle-tools button{width:clamp(32px,9.5vw,42px);height:42px}
+  #flow-level{min-width:40px;font-size:.77rem}
+  .flow-foot strong{font-size:.84rem}
+  .flow-toolbar .viewer-buttons{gap:8px}
+}
+@media(max-width:369px){
+  .flow-panel .flow-foot{padding:10px 5px}
+  .angle-tools,.angle-tools>div{gap:3px}
+  .angle-tools button{width:30px;height:37px}
+  #flow-level{font-size:.72rem;min-width:33px}
+}
+@media(max-height:530px) and (orientation:landscape){
+  .flow-panel.expanded .flow-toolbar,.flow-panel.expanded .flow-foot{justify-content:space-between}
+  .flow-panel.expanded button{font-size:.8rem;white-space:nowrap;padding:5px 8px}
+  .flow-panel.expanded .angle-tools button{font-size:1rem;width:32px;height:32px;padding:0}
+  .flow-panel.expanded .flow-info strong{font-size:.74rem}
+}
+@media(max-width:535px) and (max-height:530px) and (orientation:landscape){
+  .flow-panel.expanded .flow-info{display:none}
+  .flow-panel.expanded .flow-toolbar,.flow-panel.expanded .flow-foot{justify-content:center;gap:4px}
+  .flow-panel.expanded .flow-toolbar button{font-size:11px;padding:6px}
+}
+.touch-tip{display:none}
+@media(pointer:coarse),(max-width:690px){.touch-tip{display:inline}.mouse-tip{display:none}}
+
+/* Press-ready layout. All new screen assets use the same HTML revision. */
+.print-only{display:none!important}
+@page{
+  size:auto; margin:.52in .45in .55in;
+  @top-left{content:"BENJAMIN HEZRONY, PH.D.";font:700 8pt system-ui;color:#10202e;letter-spacing:.055em}
+  @top-right{content:"COMPUTATIONAL ENGINEERING";font:600 7.7pt monospace;color:#006b68;letter-spacing:.08em}
+  @bottom-left{content:"bhezy.github.io";font:600 8pt system-ui;color:#006b68}
+  @bottom-right{content:counter(page) "    /    " counter(pages);font:8pt monospace;color:#455c68}
+}
+@media print{
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  html,body,body.viewing-flow,body:has(dialog[open]){background:white;overflow:visible!important;line-height:1.38;color:#132637}
+  body,html{margin:0;font-size:12.6px}
+  body>.skip,.site-header,.image-open,dialog[open],.filters,.actions,.pub-tools,.pub-search,.flow-section,.flow-link,.overview-links,.project details,.mentor-copy>.text-link,.project-body .tags,.sr,.video-card video,.specimen-frame,.testing figcaption p,footer{display:none!important}
+  .print-only{display:block!important}
+  .wrap{width:100%;padding-inline:0;max-width:none}
+  .section,.hero{padding:0}
+  img{max-width:100%;height:auto;object-fit:contain}
+  p{color:#334c5a}
+  a{color:#006965;text-decoration:none}
+  .eyebrow,.method-tag{font-size:9.5px;color:#006965}
+  h2,.section-head h2{font-size:27px;line-height:1.12;margin:5px 0 0;letter-spacing:-.036em}
+  .section-head,.research-subhead{align-items:end;gap:14px;margin:0 0 15px}
+  .section-head>p,.research-subhead>p{max-width:284px;font-size:12px;line-height:1.38}
+  .hero-grid{grid-template-columns:1.04fr .96fr;gap:22px;align-items:center}
+  .hero h1{font-size:65px;letter-spacing:-.072em;margin:12px 0 9px}
+  .hero .degree{font-size:14px;margin-bottom:14px}
+  .hero h2{font-size:21px;line-height:1.18;margin-bottom:10px}
+  .hero .lede{font-size:13px;line-height:1.52}
+  .hero .affiliation{margin-top:14px;font-size:11.5px}
+  .hero .affiliation span{font-size:11px}
+  .hero-defense{height:355px;min-height:0;box-shadow:none;padding:13px 14px 0}
+  .hero-defense .visual-top{font-size:8.5px}
+  .hero-defense>img{margin:6px auto;flex:1;max-height:253px}
+  .hero-defense .visual-bottom{padding:9px 0}
+  .hero-defense .visual-bottom b{font-size:12px}
+  .hero-defense .visual-bottom small{font-size:10.5px}
+  .metrics{margin:20px 0 22px;background:#eff5f2}
+  .metrics-grid>div,.metrics-grid>div:first-child{padding:13px 12px;gap:4px}
+  .metrics-grid strong{font-size:24px}
+  .metrics-grid span{font-size:10.5px;line-height:1.35}
+  .band,.micro-showcase,.mentorship,.contact{background:white;border:0}
+  .micro-heading h2{font-size:24px}
+  .micro-heading>p{max-width:330px}
+  .research-overview{display:block;margin:0;padding:0;break-inside:avoid}
+  .overview-intro{background:#10202e;color:white;padding:12px 17px;display:grid;grid-template-columns:175px 1fr;gap:15px;align-items:center}
+  .overview-intro .eyebrow{display:none}
+  .overview-intro h3{font-size:17px}
+  .overview-intro p:not(.eyebrow){font-size:11.5px;line-height:1.35;color:#fff}
+  .overview-figure .research-img{height:179px;min-height:0;padding:6px;flex:auto}
+  .overview-figure .research-img img{height:100%;width:100%;max-height:100%}
+  .overview-figure figcaption{display:none}
+  .print-section,#fabrication,#work,#publications,#experience,#mentorship{break-before:page}
+  .print-section{margin-bottom:16px}
+  .method-grid,.fabrication-grid,.motion-grid,.research-references,.project-grid{gap:12px}
+  .method-grid,.fabrication-grid{grid-template-columns:1fr 1fr}
+  .method-grid .research-img{height:162px;padding:8px}
+  .method-grid figcaption,.method-grid figure:last-child figcaption,.fabrication-grid figcaption,.video-copy{padding:12px}
+  .research-figure h4,.video-card h4{font-size:14px;letter-spacing:-.015em;margin-bottom:4px}
+  .research-figure p,.video-card p{font-size:12px;line-height:1.42}
+  .method-grid figure:last-child{display:grid;grid-template-columns:1.78fr 1fr}
+  .method-grid figure:last-child figcaption{border-left:1px solid #d9dedb;border-top:0}
+  .method-grid figure:last-child .research-img{height:145px;padding:8px}
+  .method-grid figure:last-child .research-img img{height:100%}
+  .method-tag{margin-bottom:5px}
+  .research-subhead h3{font-size:22px;margin-top:4px}
+  #optimization-motion{margin-top:22px}
+  .motion-grid{grid-template-columns:repeat(3,1fr)}
+  .motion-grid .video-card:first-child{grid-column:auto}
+  .print-poster{width:100%;height:116px;object-fit:contain;background:white;border-bottom:1px solid #dce5df}
+  .video-copy .duration{font-size:9px;padding:3px 6px;margin-bottom:7px}
+  .video-copy p{margin-bottom:5px;font-size:11.5px}
+  .video-copy a{padding:5px 0 0;font-size:11px}
+  .fabrication-grid .research-img{height:230px;padding:7px}
+  .specimen-holder .print-only{width:100%;height:100%}
+  .testing figcaption{display:block}
+  .testing figcaption p.print-only{display:block!important}
+  .research-references{margin-top:16px;padding:14px 0;grid-template-columns:repeat(3,1fr)}
+  .research-references>div{display:none}
+  .research-references>a{font-size:12px}
+  .research-references>a span{font-size:10.5px}
+  .print-flow{margin-top:30px;padding:17px 18px 13px;background:#eff5f2;border-radius:7px;break-inside:avoid}
+  .print-flow>div{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:13px 0}
+  .print-flow figure{background:white;border-radius:4px;padding:6px}
+  .print-flow img{width:100%;height:160px;object-fit:contain}
+  .print-flow figcaption{text-align:center;font-weight:700;margin:5px auto}
+  .print-flow p:not(.eyebrow){font-size:12.5px;margin-top:8px}
+  .print-flow a{font-weight:650;font-size:12px}
+  #work .section-head p:not(.eyebrow){display:none}
+  .project-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+  .project[hidden]{display:flex!important}
+  .dark-media{background:#192f40}
+  .project-media,.tibia .tibia-media{height:142px;padding:23px 8px 4px}
+  .project-media .image-index{font-size:8.5px;top:7px;left:9px}
+  .project-body{gap:7px;padding:10px 11px 13px}
+  .project-meta,.project-meta span{font-size:8.2px;letter-spacing:0;line-height:1.38}
+  .project-body h3{min-height:0;font-size:15px}
+  .project-body>p,.tibia figcaption p{font-size:11.6px;line-height:1.38;min-height:0}
+  .tibia figcaption,.project-credit{font-size:10.4px;padding:7px 10px}
+  .tibia figcaption h4{font-size:12px}
+  .tibia figcaption p{font-size:10.7px}
+  .print-online{padding:12px 0 0;font-weight:650;font-size:12px}
+  .patent{background:#10202e;color:white;padding:14px;gap:14px;grid-template-columns:1.45fr 1fr;margin-bottom:14px}
+  .patent h3{font-size:17px;margin:5px 0 7px}
+  .patent p:not(.eyebrow),.patent .patent-authors,.patent .patent-authors strong{font-size:11.8px;line-height:1.38;color:white;margin:5px 0;padding:0}
+  .patent .eyebrow{font-size:8.7px;color:#96eddd}
+  .patent .patent-credit{font-size:10px}
+  .patent .button{margin:2px 0 0;padding:3px 0;font-size:11.5px;border:0;color:#a5ebdc}
+  .pub,.pub[hidden]{display:grid!important;grid-template-columns:45px 1fr 49px;gap:8px;padding:10px 0;break-inside:avoid}
+  .pub-type{font-size:9px;margin-bottom:3px}
+  .pub h3{font-size:13.3px;line-height:1.24}
+  .pub p:last-child{font-size:11.2px;line-height:1.3;margin-top:3px}
+  .pub>a{font-size:11px}
+  .pub-more{font-size:11.8px}
+  .experience-grid{gap:25px;grid-template-columns:1.3fr 1fr;margin-top:28px}
+  .timeline{padding-left:21px}
+  .timeline article{padding-bottom:25px}
+  .timeline article:before{left:-29px}
+  .time{font-size:10px}
+  .timeline h3{font-size:18px}
+  .timeline .role{font-size:13px}
+  .timeline p:not(.role){font-size:12.6px;line-height:1.5}
+  .skills-panel{background:#eff5f2;padding:17px}
+  .skills-panel>div{padding:14px 0}
+  .skills-panel h3{font-size:14px}
+  .skills-panel p:not(.eyebrow){font-size:12px;line-height:1.5}
+  .recognition{grid-template-columns:repeat(3,1fr);gap:15px;margin-top:23px;padding-top:20px}
+  .recognition h3{grid-column:1/-1;font-size:18px}
+  .recognition div{font-size:13px}
+  .recognition div span,.recognition a{font-size:11.5px}
+  .mentor-grid{gap:18px;grid-template-columns:1.14fr 1fr;margin-top:23px}
+  .team-figure{padding:9px 9px 0}
+  .team-figure img{height:auto;aspect-ratio:auto}
+  .team-figure figcaption{font-size:10px}
+  .mentor-copy h3{font-size:20px}
+  .mentor-copy>p:not(.eyebrow),.teaching p{font-size:12.5px;line-height:1.5}
+  .mentor-stat{padding:6px 0}
+  .teaching{gap:20px;margin-top:20px;padding-top:20px}
+  .teaching h3{font-size:16px}
+  .contact{padding:18px;margin-top:22px;background:#10202e;color:white;border-radius:6px;break-inside:avoid}
+  .contact-grid{grid-template-columns:1fr 1fr;gap:25px}
+  .contact .eyebrow{color:#95ecdb}
+  .contact h2{font-size:23px}
+  .contact .button{display:none}
+  .contact p:not(.eyebrow),.contact-links a,.contact-links a span{font-size:12px;color:white;line-height:1.45;margin:0}
+  .contact-links a{padding:8px 0}
+  .contact-links a span{color:#ace2db}
+}
+
+</style>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Benjamin S. Hezrony","honorificSuffix":"Ph.D.","url":"https://bhezy.github.io/","jobTitle":"Postdoctoral Research Associate","sameAs":["https://github.com/bhezy","https://www.linkedin.com/in/benjamin-hezrony-ph-d-6a5283138/"],"knowsAbout":["Computational engineering","Scientific machine learning","High performance computing","Finite element analysis","Structural optimization","Biomedical engineering"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-shell">
+<a href="#top" class="brand" aria-label="Benjamin Hezrony home"><span class="mark">BH<span>.</span></span><span class="brand-name">Benjamin Hezrony <small>Ph.D.</small></span></a><button class="menu-toggle" aria-controls="nav" aria-expanded="false" aria-label="Open navigation">Menu</button><nav id="nav" aria-label="Main navigation"><a href="#microstructures">Microstructures</a><a href="#work">Work</a><a href="#flow">3D flow</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#mentorship">Mentorship</a><a class="nav-contact" href="#contact">Contact <span>↗</span></a></nav>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow"><span class="signal"></span> COMPUTATIONAL ENGINEER / RESEARCHER</p>
+<h1>Benjamin <br>Hezrony<span class="accent">.</span>
+</h1>
+<p class="degree">Ph.D. in Biomedical Engineering</p>
+<h2>Engineering across scales. <br><span>From microstructures to supercomputers.</span>
+</h2>
+<p class="lede">I develop physics-based simulation, scientific AI, and computational design methods to solve challenging problems in engineering, human health, and spaceflight.</p>
+<p class="affiliation">Postdoctoral Research Associate · Duke University <span>Durham, NC</span></p>
+<div class="actions">
+<a class="button primary" href="#work">Explore my work <span>↓</span></a><a class="button secondary" href="assets/docs/Benjamin_Hezrony_Resume.pdf" download>Résumé <span>↗</span></a><a class="text-link" href="assets/docs/Benjamin_Hezrony_CV.pdf">Full CV ↗</a><a class="micro-cta" href="#microstructures">Explore my microstructure research ↘</a>
+</div>
+</div>
+<figure class="hero-visual hero-defense"><div class="visual-top">
+<span>GRADUATE RESEARCH</span><span>MICROSTRUCTURE · FEA</span>
+</div>
+<img src="assets/figures/defense-08.webp" alt="Femoral model with color-contoured mechanical analysis alongside a lattice-based femoral surrogate" fetchpriority="high" width="858" height="1100"><figcaption class="visual-bottom"><span><b>From biological structure to engineered surrogate</b><small>Femoral simulation and lattice design · Wake Forest University / Virginia Tech</small></span><button class="image-open" data-image="assets/figures/defense-08.webp" data-caption="Femoral simulation and lattice-based surrogate." aria-label="Enlarge femoral model" type="button" title="Enlarge and zoom">⤢</button></figcaption></figure>
+</div></section>
+<section class="metrics"><div class="wrap metrics-grid">
+<div>
+<strong>10,240</strong><span>Nodes in a team El Capitan simulation run</span>
+</div>
+<div>
+<strong>2,880</strong><span>Inverse homogenization cases assessed</span>
+</div>
+<div>
+<strong>$400k</strong><span>NASA grant awards supported as named consultant</span>
+</div>
+<div>
+<strong>500+</strong><span>Subject-specific finite element models analyzed</span>
+</div>
+</div></section>
+<section id="microstructures" class="section micro-showcase"><div class="wrap">
+<div class="section-head micro-heading">
+<div>
+<p class="eyebrow">PH.D. RESEARCH / 2020–2025</p>
+<h2>Engineering the material <br>from the microstructure up.</h2>
+</div>
+<p>My doctoral work connected data-driven reconstruction with computational mechanics and inverse design to create mechanically biomimetic structures from skeletal imaging.</p>
+</div>
+<div class="research-overview">
+<div class="overview-intro">
+<p class="eyebrow">RESEARCH WORKFLOW</p>
+<h3>From image to structure</h3>
+<p>I start with a skeletal scan, estimate how the bone resists loading in different directions, then design a structure I can print and test.</p>
+<div class="overview-links">
+<a href="#super-resolution">3D generative AI ↗</a><a href="#optimization">Inverse design ↗</a><a href="#fabrication">Fabrication and testing ↓</a>
+</div>
+</div>
+<figure class="research-figure overview-figure"><div class="research-img">
+<img src="assets/figures/defense-03.webp" alt="Diagram linking scans, high-resolution inference, an elasticity surface, finite element contours and a physical femoral surrogate." width="1580" height="517"><button class="image-open" data-image="assets/figures/defense-03.webp" data-caption="The multiscale research workflow. From low-resolution scan to higher-resolution inference, inverse homogenization and macro-scale design." aria-label="Enlarge The multiscale research workflow" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><h4>The multiscale research workflow</h4>
+<p>A low-resolution scan informs a higher-resolution reconstruction. Inverse homogenization links the local structure to the design of the whole bone surrogate.</p></figcaption></figure>
+</div>
+<div class="print-only print-section"><p class="eyebrow">Doctoral research / Methods</p><h2>From bone architecture to inverse design</h2></div>
+<div class="method-grid">
+<figure class="research-figure"><div class="research-img">
+<img src="assets/figures/defense-01.webp" alt="Femoral sections with cortical and trabecular regions, a cubic microstructure and a directional elasticity surface." width="1580" height="893"><button class="image-open" data-image="assets/figures/defense-01.webp" data-caption="Characterizing skeletal architecture. Local trabecular geometry and directional elasticity connect morphology to homogenized mechanical properties." aria-label="Enlarge Characterizing skeletal architecture" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><span class="method-tag">Architecture</span><h4>Characterizing skeletal architecture</h4>
+<p>Local trabecular geometry and directional elasticity connect morphology to homogenized mechanical properties.</p></figcaption></figure><figure class="research-figure"><div class="research-img">
+<img src="assets/figures/defense-02.webp" alt="Low-resolution femoral CT alongside an ideal super-resolution depiction." width="1580" height="691"><button class="image-open" data-image="assets/figures/defense-02.webp" data-caption="Reconstructing the fine-scale anatomy. The super-resolution concept illustrates how finer skeletal architecture can be inferred from a lower-resolution scan." aria-label="Enlarge Reconstructing the fine-scale anatomy" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><span class="method-tag">Reconstruction</span><h4>Reconstructing the fine-scale anatomy</h4>
+<p>The super-resolution concept illustrates how finer skeletal architecture can be inferred from a lower-resolution scan.</p></figcaption></figure><figure class="research-figure"><div class="research-img">
+<img src="assets/figures/defense-04.webp" alt="Trabecular microstructure, directional elasticity plot and inverse-designed cell." width="1580" height="509"><button class="image-open" data-image="assets/figures/defense-04.webp" data-caption="Designing toward target elasticity. Inverse homogenization seeks a microstructure whose effective mechanical response matches a specified target, given a constituent material." aria-label="Enlarge Designing toward target elasticity" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><span class="method-tag">Inverse design</span><h4>Designing toward target elasticity</h4>
+<p>How can a different material mimic the stiffness of bone? In this example, the trabecular tissue has a modulus of 5 GPa. Inverse homogenization searches for a cell geometry that reproduces the target response using a 10 GPa material.</p></figcaption></figure>
+</div>
+<div class="research-subhead" id="optimization-motion">
+<div>
+<p class="eyebrow">OPTIMIZATION IN MOTION</p>
+<h3>Watch the structure evolve.</h3>
+</div>
+<p>Follow the geometry and stiffness of each design as the optimizer updates it.</p>
+</div>
+<div class="motion-grid">
+<article class="video-card"><img class="print-only print-poster" src="assets/figures/coupled-ih-poster.webp" alt="" width="1000" height="826"><video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none" poster="assets/figures/coupled-ih-poster.webp" aria-label="Coupled inverse homogenization"><source src="assets/clips/coupled-ih.mp4" type="video/mp4">Your browser cannot play this video.</video><div class="video-copy">
+<span class="duration">39 sec</span><h4>Coupled inverse homogenization</h4>
+<p>Follow multiple microstructure regions as the design evolves across iterations, alongside directional elasticity and objective-function traces.</p>
+
+</div></article><article class="video-card"><img class="print-only print-poster" src="assets/figures/validation-poster.webp" alt="" width="1000" height="524"><video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none" poster="assets/figures/validation-poster.webp" aria-label="Inverse homogenization validation"><source src="assets/clips/validation.mp4" type="video/mp4">Your browser cannot play this video.</video><div class="video-copy">
+<span class="duration">22 sec</span><h4>Inverse homogenization validation</h4>
+<p>See the evolving cell geometry, effective elasticity surfaces and convergence history during the validation example.</p>
+
+</div></article><article class="video-card"><img class="print-only print-poster" src="assets/figures/assembly-poster.webp" alt="" width="1000" height="1026"><video controls controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback playsinline preload="none" poster="assets/figures/assembly-poster.webp" aria-label="Microstructure assembly benchmark"><source src="assets/clips/assembly.mp4" type="video/mp4">Your browser cannot play this video.</video><div class="video-copy">
+<span class="duration">28 sec</span><h4>Microstructure assembly benchmark</h4>
+<p>Watch individual microstructure regions assemble into a larger three-dimensional design.</p>
+
+</div></article>
+</div>
+<div class="research-subhead" id="fabrication">
+<div>
+<p class="eyebrow">FROM COMPUTATION TO FABRICATION</p>
+<h3>Designs you can manufacture and test.</h3>
+</div>
+<p>A vertebral surrogate moves from a digital model to a printed part and a compression test.</p>
+</div>
+<div class="fabrication-grid">
+<figure class="research-figure"><div class="research-img">
+<img src="assets/figures/defense-05.webp" alt="Two vertebral models with distinct internal microstructures." width="1580" height="632"><button class="image-open" data-image="assets/figures/defense-05.webp" data-caption="Multiscale vertebral design. Side-by-side representations show the internal architecture and surface geometry of vertebral surrogates." aria-label="Enlarge Multiscale vertebral design" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><h4>Multiscale vertebral design</h4>
+<p>Side-by-side representations show the internal architecture and surface geometry of vertebral surrogates.</p></figcaption></figure><figure class="research-figure testing"><div class="research-img specimen-holder">
+  <img class="print-only" src="assets/figures/fabrication-preview.webp" alt="Mechanical testing with the specimen panel covered." width="1200" height="973">
+<div class="specimen-frame">
+    <img id="testing-photo" src="assets/figures/fabrication-preview.webp" data-reveal="assets/figures/defense-06.webp" alt="Printed parts, sample preparation and a compression test. The specimen photograph is hidden." width="1200" height="973">
+    <button type="button" id="specimen-toggle" aria-controls="testing-photo" aria-expanded="false" hidden><span>Vertebral specimen</span><b>Show photo</b></button>
+  </div>
+</div>
+<figcaption><h4>Physical fabrication and mechanical testing</h4>
+<p>The lower-right panel contains a photograph of a vertebral body in the test fixture. It stays hidden until you choose to show it.</p>
+<p class="print-only">Printed parts, specimen preparation and a compression test. The vertebral specimen photo is covered in this edition.</p>
+<button type="button" class="image-open" aria-label="Enlarge the testing figure in its current state" data-image="assets/figures/fabrication-preview.webp" data-caption="Printed parts, preparation and compression testing. The vertebral specimen is hidden." title="Enlarge and zoom">⤢</button></figcaption></figure>
+</div>
+<div class="research-references">
+<div>
+<h3>Read the research</h3>
+<p>Papers and a patent application from my doctoral work.</p>
+</div>
+<a href="https://doi.org/10.2139/ssrn.5217807"><strong>3D skeletal super-resolution</strong><span>2025 · First-author preprint ↗</span></a><a href="https://doi.org/10.4271/09-12-02-0009"><strong>Mechanical anisotropy mimicry</strong><span>2024 · First-author journal article ↗</span></a><a href="https://patents.google.com/patent/WO2025080848A1/en"><strong>Level-set structural optimization</strong><span>2025 · Published patent application ↗</span></a>
+</div>
+
+</div></section>
+<section class="wrap print-only print-flow">
+<p class="eyebrow">Hemodynamics / Coronary flow</p>
+<h2>Follow the flow in 3D.</h2>
+<p>Compare the target and predicted streamlines from the same angle. On the website you can rotate the vessel, zoom into a branch and switch between views.</p>
+<div><figure><img src="assets/flow/target.webp" alt="Target streamlines" width="768" height="768"><figcaption>Target</figcaption></figure><figure><img src="assets/flow/prediction.webp" alt="Predicted streamlines" width="768" height="768"><figcaption>Prediction</figcaption></figure></div>
+<a href="https://bhezy.github.io/?from=pdf#flow">Compare the two views at bhezy.github.io/#flow ↗</a>
+</section>
+<section id="work" class="section wrap"><div class="section-head">
+<div>
+<p class="eyebrow">01 / SELECTED WORK</p>
+<h2>Research, built to solve problems.</h2>
+</div>
+<p>Explore the methods, my contributions, and the evidence behind each project.</p>
+</div>
+<div class="filters" aria-label="Filter research projects" hidden>
+<button data-filter="all" aria-pressed="true">All work</button><button data-filter="hpc" aria-pressed="false">HPC &amp; AI</button><button data-filter="design" aria-pressed="false">Structural design</button><button data-filter="health" aria-pressed="false">Human health</button><button data-filter="space" aria-pressed="false">Spaceflight</button>
+</div>
+<p id="filter-status" class="sr" aria-live="polite"></p>
+<div class="project-grid">
+<article class="project" data-tags="hpc health" id="hemodynamics"><div class="project-media dark-media">
+<span class="image-index">01 / COMPUTE</span><img src="assets/figures/coronary.webp" alt="Coronary vascular geometry visualization" width="1008" height="945"><button class="image-open" data-image="assets/figures/coronary.webp" data-caption="Coronary vascular geometry." aria-label="Enlarge coronary geometry" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<div class="project-body">
+<div class="project-meta">
+<span>DUKE UNIVERSITY · 2025–2026</span><span>ONGOING RESEARCH</span>
+</div>
+<h3>AI-accelerated cardiovascular simulation</h3>
+<p>Making longitudinal hemodynamic prediction more computationally practical by combining massively parallel fluid simulation with machine learning.</p>
+<div class="tags">
+<span>HPC</span><span>Scientific ML</span><span>CFD</span>
+</div>
+<a class="flow-link" href="#flow">Explore the flow in 3D <span>↓</span></a><details><summary>Project details</summary><div class="detail">
+<h4>My contribution</h4>
+<p>Lead AI efforts for longitudinal hemodynamic prediction; support highly parallel simulation workflows, collaboration with Lawrence Livermore National Laboratory, and team project management.</p>
+<h4>Technical context</h4>
+<p>Python, C++, MPI, GPU computing, cardiovascular fluid dynamics and numerical analysis. Participated in a team simulation run using 10,240 nodes on El Capitan.</p>
+<a href="https://randleslab.pratt.duke.edu/people">Randles Lab ↗</a>
+</div></details>
+</div></article>
+<article class="project" data-tags="hpc design health space" id="optimization"><div class="project-media dark-media">
+<span class="image-index">02 / DESIGN</span><img src="assets/figures/vertebra-stress.webp" alt="Lattice vertebral model with finite element mesh, applied loads and stress contours" width="1050" height="932"><button class="image-open" data-image="assets/figures/vertebra-stress.webp" data-caption="Applied loads, mesh and stress contours in a vertebral surrogate." aria-label="Enlarge structural analysis" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<div class="project-body">
+<div class="project-meta">
+<span>WAKE FOREST UNIVERSITY / VIRGINIA TECH</span><span>2020–2025</span>
+</div>
+<h3>Inverse design of mechanically biomimetic structures</h3>
+<p>Designing manufacturable 3D microstructures that reproduce target anisotropic elastic properties, even when the fabrication material differs from bone.</p>
+<div class="tags">
+<span>Topology optimization</span><span>GPU FEA</span><span>Additive manufacturing</span>
+</div>
+<details><summary>Project details</summary><div class="detail">
+<h4>My contribution</h4>
+<p>Developed convolutional level-set inverse homogenization methods using continuum mechanics and GPU-accelerated finite element analysis, with computational verification and resin-printing validation.</p>
+<p><a href="#optimization-motion">Watch the doctoral inverse design animations ↓</a></p>
+<h4>Evidence</h4>
+<p>Evaluated 144 skeletal microstructures across 20 fabrication materials (2,880 cases). The work led to a first-author SAE journal article and a published international patent application listing me as co-inventor.</p>
+<figure class="detail-figure"><img src="assets/figures/elasticity.webp" alt="Comparison of target and designed microstructures and elasticity visualizations" width="1050" height="460"><figcaption>Target and designed microstructures with their directional elasticity surfaces.<button type="button" class="image-open" aria-label="Enlarge Microstructures and corresponding directional elasticity surfaces" data-image="assets/figures/elasticity.webp" data-caption="Microstructures and corresponding directional elasticity surfaces." title="Enlarge and zoom">⤢</button></figcaption></figure><a href="https://doi.org/10.4271/09-12-02-0009">Read journal article ↗</a> · <a href="https://patents.google.com/patent/WO2025080848A1/en">Patent application ↗</a>
+</div></details>
+</div></article>
+<article class="project" data-tags="hpc health" id="super-resolution"><div class="project-media paper-media">
+<span class="image-index">03 / LEARNING</span><img src="assets/figures/neural-network.webp" alt="Neural network architecture diagram for microstructure super-resolution" width="700" height="824"><button class="image-open" data-image="assets/figures/neural-network.webp" data-caption="Neural network architecture from skeletal microstructure research." aria-label="Enlarge neural network diagram" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<div class="project-body">
+<div class="project-meta">
+<span>WAKE FOREST UNIVERSITY / VIRGINIA TECH</span><span>2020–2025</span>
+</div>
+<h3>3D generative AI for skeletal imaging</h3>
+<p>Recovering fine-scale bone morphology from lower-resolution CT to improve the mechanical relevance of image-derived models.</p>
+<div class="tags">
+<span>3D SRGAN</span><span>TensorFlow / Keras</span><span>Medical imaging</span>
+</div>
+<details><summary>Project details</summary><div class="detail">
+<h4>My contribution</h4>
+<p>Developed and compared 2D and 3D super-resolution neural networks and GANs. Evaluated image quality, segmentation, morphology and anisotropic elasticity rather than relying on visual fidelity alone.</p>
+<p><a href="#microstructures">Explore the imaging-to-mechanics workflow ↑</a></p>
+<h4>Evidence</h4>
+<p>The 2025 preprint compares classical and learning-based methods on femoral HR-pQCT data; 3D methods generally outperformed 2D variants on the assessed metrics.</p>
+<a href="https://doi.org/10.2139/ssrn.5217807">Read the SSRN preprint ↗</a>
+</div></details>
+</div></article>
+<article class="project" data-tags="hpc design health space" id="microgravity"><figure class="tibia" id="mouse-tibia"><div class="project-media tibia-media">
+<span class="image-index">04 / MECHANICS</span><img src="assets/figures/mouse-tibia.webp" alt="Von Mises stress distribution in a mouse tibia simulated with my custom finite element solver for Dr. Lau." width="1344" height="1182"><button class="image-open" data-image="assets/figures/mouse-tibia.webp" data-caption="Mouse tibia · Von Mises stress from the custom finite element solver I developed for Dr. Lau during my consulting work at The College of New Jersey." aria-label="Enlarge mouse tibia simulation" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><h4>Mouse tibia · Von Mises stress</h4>
+<p>I ran this simulation with the custom 3D finite element solver I built for Dr. Lau during my consulting work at The College of New Jersey.</p></figcaption></figure><div class="project-body">
+<div class="project-meta">
+<span>THE COLLEGE OF NEW JERSEY · NASA SPACE GRANT</span><span>2018–2023</span>
+</div>
+<h3>Skeletal mechanics in spaceflight and aging</h3>
+<p>Automating image-based finite element analysis to investigate how simulated unloading and aging-related processes affect bone strength.</p>
+<div class="tags">
+<span>Python</span><span>MATLAB</span><span>μCT / FEA</span>
+</div>
+<details><summary>Project details</summary><div class="detail">
+<h4>My contribution</h4>
+<p>Built automated registration, preprocessing, simulation and results-extraction workflows for more than 500 subject-specific models. Later developed custom GPU-accelerated 3D FEA code as a named NASA grant consultant.</p>
+<figure class="research-figure inline-research"><div class="research-img">
+<img src="assets/figures/aging-bone.webp" alt="Pair of green three-dimensional trabecular bone structures illustrating aging and microgravity" width="1050" height="629"><button class="image-open" data-image="assets/figures/aging-bone.webp" data-caption="Trabecular bone models from skeletal mechanics research at The College of New Jersey." aria-label="Enlarge bone microstructure" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><h4>Trabecular architecture</h4>
+<p>Bone microstructure comparison for the aging and simulated unloading study.</p></figcaption></figure><h4>Evidence</h4>
+<p>First-author IEEE EMBC 2020 paper on the effect of anatomic model height in a hindlimb-suspension and sRANK-L mouse study; supported two NASA grant awards totaling $400k.</p>
+<a href="https://pubmed.ncbi.nlm.nih.gov/33019075/">Read the paper ↗</a>
+</div></details>
+</div></article>
+<article class="project" data-tags="health space hpc" id="jugular"><div class="project-media dark-media">
+<span class="image-index">05 / SPACE MEDICINE</span><img src="assets/figures/ijv-anatomy.webp" alt="Anatomical head and neck model with the internal jugular vein highlighted" width="941" height="945"><button class="image-open" data-image="assets/figures/ijv-anatomy.webp" data-caption="Internal jugular vein anatomy · Duke SEDS Space Medicine student project." aria-label="Enlarge jugular vein anatomy" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<p class="project-credit">Duke SEDS Space Medicine · Student-led research</p>
+<div class="project-body">
+<div class="project-meta">
+<span>DUKE SEDS · 2026</span><span>STUDENT-LED</span>
+</div>
+<h3>Spaceflight-associated venous flow and thrombotic risk</h3>
+<p>Mentoring a student-led study of internal jugular vein hemodynamics to investigate spaceflight-associated thrombotic risk.</p>
+<div class="tags">
+<span>CFD</span><span>Physiological modeling</span><span>Mentorship</span>
+</div>
+<details><summary>Project details</summary><div class="detail">
+<h4>My contribution</h4>
+<p>Provided general guidance, sourced and adapted boundary-condition models, supported anatomical model sourcing and visualization, debugged simulations, and helped organize presentations.</p>
+<h4>Outcome</h4>
+<p>The team delivered an oral presentation at the NASA Human Research Program pre-conference workshop and received second place in the ASGSR 2026 student poster competition. The CFD work is preliminary.</p>
+<a href="#mentorship">Read about the collaboration ↓</a>
+</div></details>
+</div></article>
+<article class="project" data-tags="design health" id="human-modeling"><div class="project-media paper-media">
+<span class="image-index">06 / BIOMECHANICS</span><img src="assets/figures/human-model.webp" alt="Seated anatomical human model showing skeletal and soft tissue structures" width="671" height="945"><button class="image-open" data-image="assets/figures/human-model.webp" data-caption="Anatomical human body model. Image adapted from Elemance." aria-label="Enlarge human model" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<p class="project-credit">Image adapted from Elemance</p>
+<div class="project-body">
+<div class="project-meta">
+<span>WAKE FOREST UNIVERSITY / VIRGINIA TECH</span><span>2020–2025</span>
+</div>
+<h3>Human body modeling and medical device engineering</h3>
+<p>Combining computational modeling, mechanical design and experimental methods for biomechanics and device development.</p>
+<div class="tags">
+<span>CAD / FEA</span><span>Robotics</span><span>Mechanical testing</span>
+</div>
+<details><summary>Project details</summary><div class="detail">
+<h4>My contribution</h4>
+<p>Worked on medical-device design and validation, including lightweight and reinforced structures, and developed deep-learning calibration methods for force sensing on the da Vinci Research Kit surgical robotics platform.</p>
+<figure class="research-figure inline-research"><div class="research-img">
+<img src="assets/figures/defense-11.webp" alt="A hand holding a lattice-based cranial prototype." width="1100" height="1100"><button class="image-open" data-image="assets/figures/defense-11.webp" data-caption="Lattice-based cranial prototype." aria-label="Enlarge Lattice-based cranial prototype" type="button" title="Enlarge and zoom">⤢</button>
+</div>
+<figcaption><h4>Lattice-based cranial prototype</h4>
+<p>A physical prototype shows how a lattice follows the curvature of the skull.</p></figcaption></figure><h4>Related publications</h4>
+<p>Co-authored studies of multiplanar cervical spine kinematics and comparative mechanical behavior of pectus bar materials.</p>
+<a href="https://doi.org/10.1115/1.4067767">Cervical spine paper ↗</a> · <a href="https://doi.org/10.1115/1.4071746">Pectus bar paper ↗</a>
+</div></details>
+</div></article>
+</div><p class="print-only print-online"><a href="https://bhezy.github.io/?from=pdf#work">View project details, methods and results at bhezy.github.io/#work ↗</a></p></section>
+<section id="flow" class="flow-section section" aria-labelledby="flow-heading">
+ <div class="wrap">
+  <div class="section-head">
+   <div>
+<p class="eyebrow">Coronary flow / Hemodynamics</p>
+<h2 id="flow-heading">Follow the flow in 3D.</h2>
+</div>
+   <p>Trace a streamline through a branching vessel. Switch from the target to the prediction to see how the paths change from the same angle.</p>
+  </div>
+  <div class="flow-panel" id="flow-panel">
+   <div class="flow-toolbar">
+    <div class="view-choice" role="group" aria-label="Streamlines">
+     <button class="view-option" data-view="target" data-still="assets/flow/target.webp" aria-pressed="true">Target</button>
+     <button class="view-option" data-view="prediction" data-still="assets/flow/prediction.webp" aria-pressed="false">Prediction</button>
+    </div>
+    <div class="viewer-buttons">
+     <button id="flow-reset">Reset view</button>
+     <button id="flow-expand" aria-pressed="false">Expand ⤢</button>
+    </div>
+   </div>
+   <div id="flow-stage" class="flow-stage" tabindex="0" role="group" aria-label="Rotate the coronary vessel with the arrow keys. Use plus and minus to zoom, or 0 to reset." aria-describedby="flow-hint flow-mode">
+    <img id="flow-poster" src="assets/flow/target.webp" alt="Target streamlines in a branching coronary vessel with red markers." width="768" height="768">
+    <canvas id="flow-canvas" width="768" height="768" role="img" aria-label="Target streamlines in a branching coronary vessel with red markers." hidden></canvas>
+    <div class="flow-alert" id="flow-alert" role="status" hidden></div>
+   </div>
+   <div class="flow-foot">
+    <div class="flow-info">
+     <strong id="flow-mode" aria-live="polite">Target · 0° rotation · 0° tilt</strong>
+     <p id="flow-hint"><span class="mouse-tip">Drag to rotate. Click and scroll to zoom. Shift-drag to pan.</span><span class="touch-tip">Drag to rotate. Pinch to zoom. Use two fingers to pan.</span></p>
+    </div>
+    <div class="angle-tools">
+     <div role="group" aria-label="Rotate and tilt">
+      <button data-step="left" aria-label="Rotate left" title="Rotate left">←</button>
+      <button data-step="right" aria-label="Rotate right" title="Rotate right">→</button>
+      <button data-step="up" id="flow-up" aria-label="Tilt up" title="Tilt up">↑</button>
+      <button data-step="down" id="flow-down" aria-label="Tilt down" title="Tilt down">↓</button>
+     </div>
+     <div role="group" aria-label="Zoom">
+      <button data-step="out" id="flow-out" aria-label="Zoom out" title="Zoom out" disabled>−</button>
+      <output id="flow-level" aria-label="Magnification">100%</output>
+      <button data-step="in" id="flow-in" aria-label="Zoom in" title="Zoom in">+</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <p class="flow-notes">Explore 448 pre-rendered views of the coronary arteries. Each pair shows the target and predicted streamlines from the same angle.</p>
+  <noscript><p class="flow-notes">Enable JavaScript to rotate and compare the two views.</p></noscript>
+
+ </div>
+</section>
+<section class="band" id="publications"><div class="wrap section">
+<div class="section-head">
+<div>
+<p class="eyebrow">02 / RESEARCH OUTPUT</p>
+<h2>Publications &amp; intellectual property.</h2>
+</div>
+<p>Selected scholarly work, with first-author contributions highlighted and publication types distinguished.</p>
+</div>
+<article class="patent"><div>
+<p class="eyebrow">PUBLISHED INTERNATIONAL PATENT APPLICATION · 2025 · WO2025080848A1</p>
+<h3>Convolutional approach to highly efficient Wendland radial basis function level set structural optimization</h3>
+<p class="patent-authors"><strong>Benjamin Shimon Hezrony</strong> · Primary author and co-inventor <br>Co-inventors Pedro Cortez Fetter Lopes and Philip Jayson Brown</p>
+<p>A computational approach to efficient level-set optimization and inverse homogenization, including GPU acceleration.</p>
+<a class="button secondary" href="https://patents.google.com/patent/WO2025080848A1/en">View published application ↗</a>
+</div>
+<figure><img src="assets/figures/elasticity.webp" alt="Comparative microstructure and elastic response visualization" width="1050" height="460"><figcaption class="patent-credit">Microstructures and their directional elasticity.<button type="button" class="image-open" aria-label="Enlarge Microstructures and corresponding directional elasticity surfaces" data-image="assets/figures/elasticity.webp" data-caption="Microstructures and corresponding directional elasticity surfaces." title="Enlarge and zoom">⤢</button></figcaption></figure></article>
+<div class="pub-tools">
+<div class="filters publication-filters" hidden aria-label="Filter publications">
+<button data-pub="all" aria-pressed="true">All</button><button data-pub="journal" aria-pressed="false">Journal articles</button><button data-pub="conference" aria-pressed="false">Conference work</button><button data-pub="preprint" aria-pressed="false">Preprints</button>
+</div>
+<label class="pub-search" hidden><span class="sr">Search publications</span><input id="pub-search" type="search" placeholder="Search titles, authors, years…"></label>
+</div>
+<p id="pub-status" class="sr" aria-live="polite"></p>
+<div class="pub-list">
+<article class="pub" data-pubtype="journal"><span class="year">2026</span><div>
+<p class="pub-type">JOURNAL ARTICLE · ASME</p>
+<h3>Comparative Mechanical Behavior of Stainless Steel and Titanium for Pectus Bar Applications</h3>
+<p>E. Ablordeppey, K. Ondar, <strong>B. S. Hezrony</strong>, P. J. Brown · Journal of Medical Devices</p>
+</div>
+<a href="https://doi.org/10.1115/1.4071746" aria-label="Read pectus bar article">DOI ↗</a></article>
+<article class="pub" data-pubtype="journal"><span class="year">2025</span><div>
+<p class="pub-type">JOURNAL ARTICLE · ASME</p>
+<h3>A Novel Methodology for Improving Understanding of the Multiplanar Kinematics of the Human Cervical Spine</h3>
+<p>E. C. Coltoff, <strong>B. S. Hezrony</strong>, P. A. Marcet, J. L. Wilson, P. J. Brown · Journal of Engineering and Science in Medical Diagnostics and Therapy</p>
+</div>
+<a href="https://doi.org/10.1115/1.4067767" aria-label="Read cervical spine article">DOI ↗</a></article>
+<article class="pub first-author" data-pubtype="preprint"><span class="year">2025</span><div>
+<p class="pub-type">PREPRINT · FIRST AUTHOR</p>
+<h3>Femoral Microstructure Super Resolution: Importance of Algorithm Type and Dimensionality</h3>
+<p><strong>B. S. Hezrony</strong>, P. C. F. Lopes, A. Weaver, K. K. Niazi, P. J. Brown · SSRN</p>
+</div>
+<a href="https://doi.org/10.2139/ssrn.5217807" aria-label="Read super-resolution preprint">DOI ↗</a></article>
+<article class="pub first-author" data-pubtype="journal"><span class="year">2024</span><div>
+<p class="pub-type">JOURNAL ARTICLE · FIRST AUTHOR</p>
+<h3>Skeletal Surrogate Metastructural Anisotropy Mimicry and the Influence of Fabrication Material</h3>
+<p><strong>B. S. Hezrony</strong>, P. C. F. Lopes, P. J. Brown · SAE International Journal of Transportation Safety 12(2), 99–104</p>
+</div>
+<a href="https://doi.org/10.4271/09-12-02-0009" aria-label="Read skeletal surrogate article">DOI ↗</a></article>
+<article class="pub first-author" data-pubtype="conference"><span class="year">2024</span><div>
+<p class="pub-type">CONFERENCE PROCEEDINGS · FIRST AUTHOR</p>
+<h3>Robust Termination Criteria for Inverse Homogenization Problems</h3>
+<p><strong>B. S. Hezrony</strong>, P. J. Brown · ASMO UK13–EU2 / ISSMO Engineering Design Optimization · Best Presenter</p>
+</div>
+<a href="https://www.asmo-uk.com/13th_asmo_uk_eu2/papers/asmouk13eu2proceedings_2024.pdf#page=90" aria-label="Read ASMO conference proceedings">Paper ↗</a></article>
+<article class="pub first-author" data-pubtype="conference"><span class="year">2024</span><div>
+<p class="pub-type">CONFERENCE ABSTRACT · FIRST AUTHOR</p>
+<h3>Inverse Homogenization Efficacy and Material Decisions</h3>
+<p><strong>B. S. Hezrony</strong> · North Carolina Space Symposium</p>
+</div>
+<a href="https://ncspacegrant.ncsu.edu/events-space-grant/symposium-archive/2024-nc-space-symposium/student-abstracts/" aria-label="Read NC Space Symposium abstract">Abstract ↗</a></article>
+<article class="pub first-author" data-pubtype="conference"><span class="year">2020</span><div>
+<p class="pub-type">PEER-REVIEWED CONFERENCE PAPER · FIRST AUTHOR</p>
+<h3>Combined Hind Limb Suspension and sRANK-L on Bone Strength in Mice by Finite Element Analysis: Effects of Anatomic Model Height</h3>
+<p><strong>B. S. Hezrony</strong>, T. L. Speacht, H. J. Donahue, A. G. Lau · IEEE EMBC, 4844–4847</p>
+</div>
+<a href="https://doi.org/10.1109/EMBC44109.2020.9175729" aria-label="Read IEEE bone strength paper">DOI ↗</a></article>
+</div>
+<p class="pub-more">More presentations and scholarly activities are listed in my <a href="assets/docs/Benjamin_Hezrony_CV.pdf">curriculum vitae ↗</a>.</p>
+</div></section>
+<section class="section wrap" id="experience"><div class="section-head">
+<div>
+<p class="eyebrow">03 / BACKGROUND</p>
+<h2>A foundation in physics. <br>A focus on computation.</h2>
+</div>
+<p>Experience spanning research software, computational mechanics, scientific AI and experimental engineering.</p>
+</div>
+<div class="experience-grid">
+<div class="timeline">
+<article><div class="time">2025–Present</div>
+<h3>Duke University</h3>
+<p class="role">Postdoctoral Research Associate · Randles Lab</p>
+<p>Massively parallel cardiovascular simulation, AI-accelerated longitudinal prediction, LLNL collaboration and Agile research coordination.</p></article><article><div class="time">2020–2025</div>
+<h3>Wake Forest University / Virginia Tech</h3>
+<p class="role">Ph.D., Biomedical Engineering · Graduate Research Associate</p>
+<p>Medical device design, generative AI, multiscale mechanics, inverse design and additive manufacturing. NASA/North Carolina Space Grant graduate fellowship; CAIR AI Pilot Award.</p></article><article><div class="time">2021–2023</div>
+<h3>The College of New Jersey</h3>
+<p class="role">NASA Grant Named Consultant</p>
+<p>Custom GPU-accelerated 3D finite element codes for bone studies, contributing to two NASA grant awards.</p></article><article><div class="time">2016–2020</div>
+<h3>The College of New Jersey</h3>
+<p class="role">B.S., Biomedical Engineering · NASA/NJ Space Grant fellow</p>
+<p>Multiscale biomechanics, automated subject-specific FEA and image analysis.</p></article>
+</div>
+<aside class="skills-panel"><p class="eyebrow">TECHNICAL TOOLKIT</p>
+<div>
+<h3>Scientific computing &amp; AI</h3>
+<p>Python · MATLAB · C++ · TensorFlow · Keras · Git · GPU computing</p>
+</div>
+<div>
+<h3>Numerical methods</h3>
+<p>Finite element analysis · CFD · Homogenization · Level-set optimization · Image registration</p>
+</div>
+<div>
+<h3>Design &amp; simulation</h3>
+<p>Abaqus · ANSYS · LS-DYNA · FEBio · SolidWorks · Fusion 360 · nTop · ParaView</p>
+</div>
+<div>
+<h3>Parallel computing exposure</h3>
+<p>MPI · CUDA C · SYCL · Large-scale supercomputing workflows</p>
+</div>
+<div>
+<h3>Experimental engineering</h3>
+<p>Additive manufacturing · Mechanical testing · Robotics · ROS · Biomedical instrumentation</p>
+</div></aside>
+</div>
+<div class="recognition">
+<h3>Selected recognition</h3>
+<div>
+<strong>Best Presenter</strong><span>ASMO / ISSMO · 2024</span>
+</div>
+<div>
+<strong>Best Poster</strong><span>WFU / VT SBES Symposium · 2024</span>
+</div>
+<div>
+<strong>Graduate Research Fellow</strong><span>NASA / NC Space Grant · 2023–24</span><a href="https://ncspacegrant.ncsu.edu/2023/08/17/nc-space-grant-congratulates-2023-24-graduate-research-fellows/">Fellowship announcement ↗</a>
+</div>
+</div></section>
+<section id="mentorship" class="section mentorship"><div class="wrap">
+<div class="section-head">
+<div>
+<p class="eyebrow">04 / PEOPLE &amp; PURPOSE</p>
+<h2>Research is a team sport.</h2>
+</div>
+<p>Helping students and researchers translate ambitious ideas into credible computational studies.</p>
+</div>
+<div class="mentor-grid">
+<figure class="team-figure"><img src="assets/figures/seds-mentor.webp" alt="The seven Duke SEDS students are bracketed together. An arrow points to me at far right as their early-career research mentor." width="1580" height="1122"><figcaption><span>ASGSR Annual Meeting · Crystal City, VA · December 2026</span><button type="button" class="image-open" aria-label="Enlarge Duke SEDS at ASGSR 2026" data-image="assets/figures/seds-mentor.webp" data-caption="Duke SEDS at ASGSR 2026. The seven students won second place in the student poster competition. I mentored the team and am pictured at far right." title="Enlarge and zoom">⤢</button></figcaption></figure><div class="mentor-copy">
+<p class="eyebrow">DUKE SEDS / SPACE MEDICINE</p>
+<h3>From a student-led research question to national recognition.</h3>
+<p>I mentored the <em>Duke Students for the Exploration and Development of Space (SEDS) Space Medicine</em> team in computational modeling for their study of spaceflight-associated thrombotic risk. The students presented at the NASA HRP pre-conference workshop and earned second place in the ASGSR student poster competition.</p>
+<p>My role was to help them turn physiological questions into simulation workflows, troubleshoot technical challenges, and communicate their work.</p>
+<div class="mentor-stat">
+<strong>2nd place</strong><span>Student poster award · ASGSR 2026</span>
+</div>
+<a class="text-link" href="#jugular">Explore the research project ↗</a>
+</div>
+</div>
+<div class="teaching">
+<article><h3>Teaching &amp; technical mentorship</h3>
+<p>Graduate teaching assistant for Deep Learning and Neural Networks at Wake Forest University, including lectures on cloud GPU environments and generative AI; undergraduate laboratory support at The College of New Jersey.</p></article><article><h3>Research service</h3>
+<p>NASA / NC Space Grant fellowship review, peer review for Annals of Biomedical Engineering, sponsor reports, and research presentation support.</p></article>
+</div>
+</div></section>
+
+<section class="contact section" id="contact"><div class="wrap contact-grid">
+<div>
+<p class="eyebrow">05 / LET'S CONNECT</p>
+<h2>Let’s build something <br>worth solving.</h2>
+<p>I welcome conversations about computational engineering, scientific software, AI for simulation, structural design, and research collaborations in health and spaceflight.</p>
+<a class="button primary" href="mailto:benhezrony@gmail.com">Email me ↗</a>
+</div>
+<div class="contact-links">
+<a href="mailto:benhezrony@gmail.com"><span>Email</span><strong>benhezrony@gmail.com ↗</strong></a><a href="https://www.linkedin.com/in/benjamin-hezrony-ph-d-6a5283138/"><span>LinkedIn</span><strong>Benjamin Hezrony ↗</strong></a><a href="https://github.com/bhezy"><span>GitHub</span><strong>@bhezy ↗</strong></a><a href="assets/docs/Benjamin_Hezrony_Resume.pdf" download><span>Résumé</span><strong>Download PDF ↓</strong></a><a href="assets/docs/Benjamin_Hezrony_CV.pdf" download><span>Curriculum vitae</span><strong>Download PDF ↓</strong></a>
+</div>
+</div></section>
+</main><footer><div class="wrap footer-grid">
+<span>© 2026 Benjamin S. Hezrony, Ph.D.</span><span>Personal portfolio · Institutional affiliations do not imply endorsement. </span><a href="#top">Back to top ↑</a>
+</div>
+<p class="wrap footer-media">For permission to reuse research figures or videos, <a href="mailto:benhezrony@gmail.com?subject=Portfolio%20media%20request">contact me</a>.</p></footer>
+<dialog id="image-dialog" aria-labelledby="image-caption">
+ <div class="dialog-top">
+<button id="zoom-out" aria-label="Zoom out">−</button><output id="zoom-level" aria-live="polite">100%</output><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-fit">Fit</button><button id="close-image" aria-label="Close image" autofocus>Close ×</button>
+</div>
+ <div class="image-scroll" tabindex="0" aria-label="Figure. Scroll or drag to pan when enlarged."><img id="dialog-img" draggable="false" alt=""></div>
+ <p id="image-caption"></p>
+</dialog>
+<script>
+'use strict';
+document.documentElement.classList.add('js');
+const menu = document.querySelector('.menu-toggle');
+const nav = document.querySelector('#nav');
+function closeMenu(){menu.setAttribute('aria-expanded','false');nav.classList.remove('open');}
+menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open);});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.querySelectorAll('.filters').forEach(el=>el.hidden=false);
+const projects=[...document.querySelectorAll('.project')];
+const filterButtons=[...document.querySelectorAll('[data-filter]')];
+filterButtons.forEach(button=>button.addEventListener('click',()=>{filterButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const filter=button.dataset.filter;projects.forEach(p=>p.hidden=filter!=='all'&&!p.dataset.tags.split(' ').includes(filter));document.querySelector('#filter-status').textContent=`${projects.filter(p=>!p.hidden).length} projects shown`; }));
+const pubButtons=[...document.querySelectorAll('[data-pub]')];
+const publications=[...document.querySelectorAll('.pub')];
+const search=document.querySelector('#pub-search');search.parentElement.hidden=false;let pubFilter='all';
+function filterPubs(){const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;publications.forEach(p=>{const text=p.textContent.toLowerCase();p.hidden=(pubFilter!=='all'&&p.dataset.pubtype!==pubFilter)||!terms.every(t=>text.includes(t));if(!p.hidden)n++;});document.querySelector('#pub-status').textContent=`${n} publications shown`;document.querySelector('#pub-status').classList.toggle('sr',n>0);}
+pubButtons.forEach(b=>b.addEventListener('click',()=>{pubFilter=b.dataset.pub;pubButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filterPubs();}));search.addEventListener('input',filterPubs);
+
+// The covered image is a different asset, including in the zoom dialog.
+const testing = document.querySelector('#testing-photo');
+const toggle = document.querySelector('#specimen-toggle');
+const testingZoom = document.querySelector('.testing .image-open');
+const covered = { src:testing.getAttribute('src'), alt:testing.alt, caption:testingZoom.dataset.caption };
+toggle.hidden = false;
+toggle.addEventListener('click', () => {
+  const show = toggle.getAttribute('aria-expanded') !== 'true';
+  toggle.setAttribute('aria-expanded', String(show));
+  toggle.querySelector('b').textContent = show ? 'Hide photo' : 'Show photo';
+  testing.alt = show ? 'Printed parts, preparation and mechanical testing. The lower-right photograph shows a vertebral body in the test fixture.' : covered.alt;
+  testing.src = testingZoom.dataset.image = show ? testing.dataset.reveal : covered.src;
+  testingZoom.dataset.caption = show ? testing.alt : covered.caption;
+});
+
+// Accessible figure viewer. Size to fit first, then zoom relative to the fitted size.
+const dialog = document.querySelector('#image-dialog');
+const picture = document.querySelector('#dialog-img');
+const viewport = dialog.querySelector('.image-scroll');
+const less = document.querySelector('#zoom-out');
+const more = document.querySelector('#zoom-in');
+let scale = 1, activeButton = null, drag = null;
+function sizeImage(next=scale) {
+  if (!dialog.open || !picture.naturalWidth) return;
+  const w=viewport.clientWidth, h=viewport.clientHeight;
+  const cx=(viewport.scrollLeft+w/2)/viewport.scrollWidth;
+  const cy=(viewport.scrollTop+h/2)/viewport.scrollHeight;
+  const fit=Math.min(w/picture.naturalWidth, h/picture.naturalHeight);
+  scale = Math.max(1,Math.min(5,next));
+  picture.style.width=Math.floor(fit*picture.naturalWidth*scale)+'px';
+  picture.style.height='auto';
+  viewport.classList.toggle('magnified',scale>1);
+  viewport.scrollLeft=viewport.scrollWidth*cx-w/2;
+  viewport.scrollTop=viewport.scrollHeight*cy-h/2;
+  less.disabled=scale<=1;
+  more.disabled=scale>=5;
+  dialog.querySelector('output').textContent=Math.round(scale*100)+'%';
+}
+if (typeof dialog.showModal === 'function') {
+  picture.addEventListener('load',()=>sizeImage(1));
+  window.addEventListener('resize',()=>sizeImage());
+  document.querySelectorAll('.image-open').forEach(button=>{
+    const thumb=button.closest('figure,.project-media').querySelector('img:not(.print-only)');
+    const open=()=>{
+      activeButton=button;
+      const caption=button.dataset.caption;
+      dialog.querySelector('#image-caption').textContent=caption;
+      picture.alt=thumb.alt;
+      viewport.classList.toggle("network",!!button.closest("#super-resolution"));
+      viewport.classList.toggle('dark-backdrop',!!button.closest('.dark-media') && !button.closest('#optimization'));
+      picture.src=button.dataset.image;
+      dialog.showModal();
+      if (picture.complete) sizeImage(1);
+    };
+    button.addEventListener('click',open);
+    thumb.classList.add('zoomable');
+    thumb.addEventListener('click',open);
+  });
+  less.addEventListener('click',()=>sizeImage(scale-.5));
+  more.addEventListener('click',()=>sizeImage(scale+.5));
+  document.querySelector('#zoom-fit').addEventListener('click',()=>sizeImage(1));
+  document.querySelector('#close-image').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('keydown',e=>{
+    if (e.key==='+' || e.key==='=') sizeImage(scale+.5);
+    if (e.key==='-') sizeImage(scale-.5);
+    if (e.key==='0') sizeImage(1);
+  });
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+  dialog.addEventListener('close',()=>{
+    picture.removeAttribute('src');
+    picture.removeAttribute('style');
+    activeButton?.focus({preventScroll:true});
+  });
+  viewport.addEventListener('pointerdown',e=>{
+    if (e.pointerType!=='mouse'||scale===1||e.button!==0)return;
+    drag={x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener('pointermove',e=>{
+    if (!drag) return;
+    viewport.scrollTo(drag.left+drag.x-e.clientX, drag.top+drag.y-e.clientY);
+  });
+  viewport.addEventListener('lostpointercapture',()=>{drag=null;});
+} else {
+  document.querySelectorAll('.image-open').forEach(b=>b.hidden=true);
+}
+
+// Compare pre-rendered views. Only the current portion of the orbit is loaded.
+(() => {
+  const panel = document.querySelector('#flow-panel');
+  const find = id => panel.querySelector('#flow-' + id);
+  const stage = find('stage'), poster = find('poster'), canvas = find('canvas');
+  const ctx = canvas.getContext('2d', {alpha:false});
+  const views = [...panel.querySelectorAll('[data-view]')];
+  const controls = [...panel.querySelectorAll('[data-step]')];
+  const expand = find('expand'), alertBox = find('alert');
+  const cache = new Map(), pending = new Set(), pointers = new Map();
+  let selected = views[0], yaw = 0, tilt = 3, zoom = 1, x = 0, y = 0;
+  let motion, shown = '', slow, failed = '';
+  const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
+  const wrap = v => ((v%64)+64)%64;
+  const sheetPath = () => 'assets/flow/'+selected.dataset.view[0]+(4*tilt+Math.floor(wrap(yaw+8)/16))+'.webp';
+  function position(){
+    const w=stage.clientWidth, h=stage.clientHeight, edge=Math.min(w,h)*zoom;
+    const dx=Math.max(0,(edge-w)/2), dy=Math.max(0,(edge-h)/2);
+    x=clamp(x,-dx,dx);
+    y=clamp(y,-dy,dy);
+    canvas.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')';
+    find('in').disabled=zoom>=3;
+    find('out').disabled=zoom<=1;
+    find('up').disabled=tilt===6;
+    find('down').disabled=tilt===0;
+    find('mode').textContent=selected.textContent+'  ·  '+Math.round(yaw*360/64)+'° rotation  ·  '+((tilt-3)*20)+'° tilt';
+    find('level').textContent=Math.round(zoom*100)+'%';
+  }
+  function message(text){
+    alertBox.hidden=!text;
+    alertBox.textContent=text;
+  }
+  function load(path){
+    if (pending.has(path) || pending.size>=2 || failed===path) return;
+    pending.add(path);
+    const img=new Image();
+    img.onload=()=>{
+      pending.delete(path);
+      cache.set(path,img);
+      if (cache.size>3) cache.delete(cache.keys().next().value);
+      paint();
+    };
+    img.onerror=()=>{
+      pending.delete(path);
+      if (path===sheetPath()){
+        clearTimeout(slow);slow=null;
+        failed=path;
+        canvas.hidden=true;
+        poster.hidden=false;
+        message('Showing the starting view. Select Reset view to retry.');
+        find('mode').textContent=selected.textContent+' · Preview';
+      } else paint();
+    };
+    img.src=window.flowAssetURL ? window.flowAssetURL(path) : path;
+  }
+  function paint(){
+    position();
+    const path=sheetPath(), tile=wrap(yaw+8)%16;
+    const image=cache.get(path);
+    if(failed===path){find("mode").textContent=selected.textContent+" · Preview";return;}
+    if (!image){
+      if(!canvas.hidden && canvas.dataset.view!==selected.dataset.view){
+        canvas.hidden=true;
+        poster.hidden=true;
+      }
+      if(!slow) slow=setTimeout(()=>message('Loading view…'),260);
+      load(path);
+      return;
+    }
+    cache.delete(path);
+    cache.set(path,image);
+    clearTimeout(slow);slow=null;
+    message('');
+    if (shown!==path+'#'+tile) {
+      ctx.drawImage(image,(tile%4)*768,Math.floor(tile/4)*768,768,768,0,0,768,768);
+      shown=path+'#'+tile;
+      canvas.dataset.view=selected.dataset.view;
+      canvas.dataset.angle=yaw+','+tilt;
+    }
+    poster.hidden=true;
+    canvas.hidden=false;
+  }
+  function change(angle,elevation,magnification=zoom,tx=x,ty=y){
+    yaw=wrap(Math.round(angle));
+    tilt=clamp(Math.round(elevation),0,6);
+    zoom=clamp(magnification,1,3);
+    x=tx;y=ty;
+    failed='';
+    paint();
+  }
+  function reset(){change(0,3,1,0,0);}
+  function magnify(next,ox=0,oy=0){
+    const factor=clamp(next,1,3)/zoom;
+    change(yaw,tilt,next,ox+(x-ox)*factor,oy+(y-oy)*factor);
+  }
+  const steps={
+    left:()=>change(yaw-1,tilt),right:()=>change(yaw+1,tilt),
+    up:()=>change(yaw,tilt+1),down:()=>change(yaw,tilt-1),
+    in:()=>magnify(zoom+.25),out:()=>magnify(zoom-.25)
+  };
+  controls.forEach(button=>button.addEventListener('click',()=>steps[button.dataset.step]()));
+  views.forEach(button=>button.addEventListener('click',()=>{
+    selected=button;
+    views.forEach(view=>view.setAttribute('aria-pressed',String(view===button)));
+    poster.src=button.dataset.still;
+    poster.alt=button.textContent+' streamlines in a branching coronary vessel with red markers.';
+    canvas.setAttribute('aria-label',poster.alt);
+    change(yaw,tilt);
+  }));
+  find('reset').addEventListener('click',reset);
+  stage.addEventListener('keydown',event=>{
+    if(event.metaKey||event.altKey||event.ctrlKey) return;
+    const action={ArrowLeft:steps.left,ArrowRight:steps.right,ArrowUp:steps.up,ArrowDown:steps.down,
+                  '+':steps.in,'=':steps.in,'-':steps.out,'0':reset,Home:reset}[event.key];
+    if(action){event.preventDefault();action();}
+  });
+  function gesture(){
+    const [a,b]=[...pointers.values()];
+    if (!a) return null;
+    if (!b) return {x:a.clientX,y:a.clientY,d:0};
+    return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,
+      d:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+  }
+  function begin(){
+    motion={point:gesture(),yaw,tilt,zoom,x,y};
+    stage.classList.toggle('moving',pointers.size>0);
+  }
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='mouse' && event.button!==0) return;
+    if (pointers.size>=2) return;
+    stage.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId,event);
+    begin();
+    if(event.pointerType==='mouse')stage.focus({preventScroll:true});
+  });
+  stage.addEventListener('lostpointercapture',event=>{
+    pointers.delete(event.pointerId);
+    begin();
+  });
+  stage.addEventListener('pointermove',event=>{
+    if(!pointers.has(event.pointerId))return;
+    pointers.set(event.pointerId,event);
+    const g=gesture(),m=motion,dx=g.x-m.point.x,dy=g.y-m.point.y;
+    if(g.d || event.shiftKey){
+      const bounds=stage.getBoundingClientRect();
+      const ox=m.point.x-bounds.left-bounds.width/2,oy=m.point.y-bounds.top-bounds.height/2;
+      const next=g.d?clamp(m.zoom*g.d/m.point.d,1,3):m.zoom;
+      change(yaw,tilt,next,dx+ox+(m.x-ox)*next/m.zoom,dy+oy+(m.y-oy)*next/m.zoom);
+    } else {
+      const size=Math.min(stage.clientWidth,stage.clientHeight);
+      change(m.yaw+dx/Math.max(8,size/36),m.tilt-dy/Math.max(38,size/8));
+    }
+  });
+  stage.addEventListener('wheel',event=>{
+    if (event.ctrlKey || event.metaKey) return;
+    if(zoom===1 && !panel.classList.contains('expanded') && (document.activeElement!==stage || event.deltaY>0))return;
+    event.preventDefault();
+    const b=stage.getBoundingClientRect();
+    magnify(zoom*Math.exp(-clamp(event.deltaY*(event.deltaMode?16:1),-160,160)*.002),
+      event.clientX-b.left-b.width/2,event.clientY-b.top-b.height/2);
+  },{passive:false});
+  function setExpanded(on){
+    panel.classList.toggle('expanded',on);
+    document.body.classList.toggle('viewing-flow',on);
+    expand.textContent=on?'Collapse ↙':'Expand ⤢';
+    expand.setAttribute('aria-pressed',String(on));
+    for(const el of document.querySelectorAll('body > header,body > footer,body > .skip,main > :not(#flow)'))el.inert=on;
+    requestAnimationFrame(position);
+    (on?stage:expand).focus({preventScroll:true});
+  }
+  expand.addEventListener('click',()=>setExpanded(!panel.classList.contains('expanded')));
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && panel.classList.contains('expanded'))setExpanded(false);
+  });
+  window.addEventListener('resize',position);
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){observer.disconnect();paint();}
+    },{rootMargin:'350px'});
+    observer.observe(stage);
+  } else paint();
+})();
+
+// Deter casual saves while preserving the normal menus for links and text.
+for(const type of ['contextmenu','dragstart']){
+  document.addEventListener(type,event=>{
+    if(event.target.closest('img,video,canvas,#flow-stage')) event.preventDefault();
+  });
+}
+
+// Direct project links remain usable after filtering.
+function revealHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const target=document.getElementById(id);if(target?.classList.contains('project')){filterButtons[0].click();target.querySelector('details').open=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}}
+window.addEventListener('hashchange',revealHash);revealHash();
+
+</script>
+</body>
+</html>
